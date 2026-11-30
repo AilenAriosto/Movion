@@ -1,0 +1,62 @@
+/* tokens.css — Movion */
+
+:root {
+  /* Colores (paleta extraída de Figma) */
+  --color-bg: #000000;
+  --color-text: #ffffff;        /* confirmar si FEFDFD es un color distinto */
+  --color-text-muted: #cccccc;
+  --color-accent: #be0010;
+  --color-accent-dark: #640005;
+  --color-overlay: rgb(0 0 0 / 0.2);
+
+  /* Tipografía (completar con el inventario de fuentes) */
+  --font-display: /* familia de títulos */, sans-serif;
+  --font-body: /* familia de texto */, sans-serif;
+  --text-xs: 0.75rem;           /* ajustar a la escala real */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 2rem;
+  --weight-regular: 400;
+  --weight-bold: 700;
+
+  /* Espaciado (escala base 4 px; ajustar a lo que midas) */
+  --space-1: 0.25rem;   /*  4 px */
+  --space-2: 0.5rem;    /*  8 px */
+  --space-3: 0.75rem;   /* 12 px */
+  --space-4: 1rem;      /* 16 px */
+  --space-6: 1.5rem;    /* 24 px */
+  --space-8: 2rem;      /* 32 px */
+  --space-12: 3rem;     /* 48 px */
+
+  /* Radios (ajustar a lo que midas) */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-pill: 999px;
+}
+
+/*
+  Breakpoints (anotados, no pueden ser variables CSS):
+  Las variables CSS no se pueden usar dentro de @media, por eso quedan como
+  comentario. En la semana 5 pasan a un mapa de Sass.
+  - mobile: • iPhone 16 Pro Max ___ px   (ancho del frame mobile en Figma)
+  - tablet: • Surface Pro 8 ___ px
+  - desktop:  • MacBook Pro 14”___ px
+*/
+
+// ---------- Tokens ----------
+$bg: #050505;
+$text: #f2f2f2;
+$muted: #b9b9b9;
+$red: #640005;
+$red-dark: #BE0010;
+$font: 'Outfit', system-ui, sans-serif;
+
+$sidebar-w: 84px;
+$gap: 24px;
+$bp-tablet: 900px;
+$bp-mobile: 640px;
+
+@mixin up($bp) { @media (min-width: #{$bp + 1}) { @content; } }
+@mixin down($bp) { @media (max-width: $bp) { @content; } }

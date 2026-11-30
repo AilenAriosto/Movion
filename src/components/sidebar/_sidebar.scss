@@ -1,0 +1,55 @@
+@use '../../assets/scss/_tokens' as tokens;
+
+// ---------- Sidebar (desktop) / menú (mobile) ----------
+.nav-toggle { position: absolute; opacity: 0; pointer-events: none; }
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: tokens.$sidebar-w;
+  padding: 40px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+  z-index: 30;
+
+  // línea vertical como en el diseño
+  &::after {
+    content: '';
+    position: absolute;
+    top: 24px;
+    right: 0;
+    height: 100vh;
+    width: 1px;
+    background: rgba(255, 255, 255, .35);
+  }
+
+  &__logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-weight: 500;
+    font-size: 2rem;
+    line-height: 1.15;
+    letter-spacing: .1em;
+  }
+
+  &__menu { display: flex; flex-direction: column; gap: 34px; }
+
+  &__link {
+    display: grid;
+    margin-bottom: 34px;
+    place-items: center;
+    color: tokens.$text;
+    transition: color .2s;
+    &:hover { color: tokens.$red; }
+
+    svg{
+      height: 2rem;
+      width: 2rem;
+    }
+  }
+}
+
+.burger { display: none; }

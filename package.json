@@ -1,0 +1,9 @@
+{
+  "scripts": {
+    "pug": "pug src/pages/ --out dist --pretty",
+    "pug:watch": "pug src/ --out dist --pretty --watch"
+  },
+  "devDependencies": {
+    "pug-cli": "^1.0.0-alpha6"
+  }
+}
