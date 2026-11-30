@@ -1,0 +1,392 @@
+@use '_tokens.scss' as tokens;
+@use '../../components/sidebar/sidebar' as sidebar;
+
+// ---------- Base ----------
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: tokens.$bg;
+  color: tokens.$text;
+  font-family: tokens.$font;
+  font-weight: 300;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+h1, h2, p { margin: 0; }
+
+a:focus-visible, label:focus-visible {
+  outline: 2px solid tokens.$red;
+  outline-offset: 3px;
+}
+
+.icon { width: 26px; height: 26px; flex: none; }
+@mixin urbanist-font-regular {
+  font-family: "Urbanist", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+}
+
+@mixin poppins-regular {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@mixin nunito{
+  font-family: "Nunito", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Azonix';
+  src: url('../assets/fonts/azonix/Azonix.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+$font-body: "Poppins", sans-serif;
+$font-azonix: 'Azonix', sans-serif;
+
+
+
+// ---------- Layout principal ----------
+.main {
+  margin-left: tokens.$sidebar-w;
+  min-width: 0;
+}
+
+// ---------- Hero ----------
+.hero {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, tokens.$bg 0%, rgba(tokens.$bg, .2) 55%, transparent 100%),
+      linear-gradient(0deg, tokens.$bg 0%, transparent 35%);
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    padding: 40px 0 40px 42px;
+    max-width: 520px;
+  }
+
+  &__brand {
+    display: block;
+    color: tokens.$red;
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  &__title {
+    display: flex;
+    gap: 6px;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: -.03em;
+    @include urbanist-font-regular();
+    font-weight: bold;
+    margin-top: 20px;
+  }
+
+  &__text {
+    margin-top: 20px;
+    max-width: 330px;
+    font-size: 13px;
+    color: tokens.$muted;
+  }
+
+  &__actions {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+}
+
+.btn {
+  font-size: 19px;
+  transition: background .2s, color .2s;
+
+  &--primary {
+    padding: 8px 48px;
+    border-top-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+    border: 2px solid tokens.$red-dark;
+    @include urbanist-font-regular;
+    font-size: 2rem;
+    background: tokens.$red;
+    --color: #64c0ec;
+    position: relative;
+    overflow: hidden;
+    transition: .5s;
+    color: tokens.$text;
+    z-index: 1;
+    cursor: pointer;
+    &:hover { background: tokens.$red; }
+  }
+
+  &--primary::before,
+  &--primary::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 50px;
+      transform: translate(-50%, -50%);
+      position: absolute;
+      border-radius: 50%;
+      z-index: -1;
+      background-color: tokens.$red-dark;
+      transition: 1s ease;
+  }
+
+  &--primary::before {
+      top: -1em;
+      left: -1em;
+  }
+
+  &--primary::after {
+      left: calc(100% + 1em);
+      top: calc(100% + 1em);
+  }
+
+  &--primary:hover::before,
+  &--primary:hover::after {
+      height: 410px;
+      width: 410px;
+  }
+
+  &--primary:active{
+    color: brown;
+  }
+
+  &--link {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    &:hover { color: tokens.$red; }
+    font-size: 2rem;
+    @include urbanist-font-regular();
+  }
+}
+
+
+
+// ---------- Filas de películas ----------
+.row {
+  padding: 0 40px 0 42px;
+  margin-top: 36px;
+
+  &__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 22px;
+  }
+
+  &__title { font-size: 28px; font-weight: 300; }
+
+  &__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 18px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    svg { display: none; width: 22px; height: 22px; }
+    &:hover { color: tokens.$red; }
+  }
+
+  // Desktop: cuadrícula de 5 columnas
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: tokens.$gap;
+  }
+}
+
+.card {
+  &__link {
+    position: relative;
+    display: block;
+    aspect-ratio: 2 / 3;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 0 22px rgba(255, 255, 255, .12);
+    transition: transform .25s, box-shadow .25s;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 26px rgba(196, 13, 13, .5);
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+  }
+
+  &__title {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 36px 12px 12px;
+    font-size: 15px;
+    font-weight: 500;
+    background: linear-gradient(0deg, rgba(0, 0, 0, .85), transparent);
+  }
+}
+
+// ---------- Footer ----------
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 70px;
+  padding: 28px 40px 28px 42px;
+  font-size: 16px;
+
+  &__logo { font-size: 32px; letter-spacing: .02em; }
+  &__links a:hover { color: tokens.$red; }
+}
+
+// ---------- Tablet ----------
+@include tokens.down(tokens.$bp-tablet) {
+  .row {
+    padding: 0 28px;
+    &__list { grid-template-columns: repeat(3, 1fr); }
+    // en 3 columnas solo se muestran 3 para no dejar huecos
+    .card:nth-child(n+4) { display: none; }
+  }
+}
+
+// ---------- Mobile ----------
+@include tokens.down(tokens.$bp-mobile) {
+  .main { margin-left: 0; }
+
+  // Menú hamburguesa
+  .burger {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 32px;
+    padding: 6px 2px;
+    cursor: pointer;
+    span { height: 2px; background: tokens.$text; border-radius: 2px; transition: transform .25s, opacity .2s; }
+  }
+
+  .sidebar {
+    inset: 0 auto 0 0;
+    width: 76px;
+    padding-top: 80px;
+    background: rgba(tokens.$bg, .96);
+    transform: translateX(-100%);
+    transition: transform .3s ease;
+    &::after { display: none; }
+    &__logo { display: none; }
+  }
+
+  .nav-toggle:checked {
+    ~ .sidebar { transform: none; }
+    ~ .burger {
+      span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      span:nth-child(2) { opacity: 0; }
+      span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    }
+  }
+
+  // Hero: contenido abajo, sobre la imagen
+  .hero {
+    min-height: 480px;
+    align-items: flex-end;
+    &::after {
+      background: linear-gradient(0deg, tokens.$bg 8%, rgba(tokens.$bg, .1) 70%);
+    }
+    &__content { padding: 24px 16px 32px; max-width: none; }
+    &__brand { font-size: 34px; }
+    &__title { font-size: 56px; }
+    &__text { max-width: 280px; font-size: 14px; }
+    &__actions { gap: 20px; }
+  }
+
+  .btn { font-size: 22px; &--primary { padding: 6px 40px; } }
+
+  .row {
+    padding: 0;
+    margin-top: 28px;
+
+    &__head { padding: 0 16px; margin-bottom: 16px; }
+    &__title { font-size: 26px; }
+    &__more-text { display: none; }
+    &__more { text-decoration: none; .icon { display: block; } }
+
+    // Carrusel deslizable con el dedo
+    &__list {
+      display: flex;
+      gap: 14px;
+      padding: 8px 16px 18px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 16px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      &::-webkit-scrollbar { display: none; }
+    }
+
+    .card,
+    .card:nth-child(n+4) {
+      display: block; // anula el ocultado de tablet
+      flex: 0 0 56%;
+      scroll-snap-align: start;
+    }
+  }
+
+  .card__link:hover { transform: none; }
+
+  .footer {
+    margin-top: 40px;
+    padding: 20px 16px 28px;
+    &__rights { display: none; }
+    &__logo { font-size: 28px; }
+    &__links { font-size: 12px; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
