@@ -1,0 +1,36 @@
+mixin row(title, items, more)
+  section.row
+    header.row__head
+      h2.row__title= title
+      if more
+        a.row__more(href='#' aria-label=`Ver más: ${title}`)
+          span.row__more-text See more
+          +icon('chevron')
+      else
+        a.row__more.row__more--mobile-only(href='#' aria-label=`Ver más: ${title}`)
+          +icon('chevron')
+    ul.row__list
+      each item in items
+        - const slug = item.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+        li
+          +card(slug)
+
+mixin icon(name) 
+  svg.icon(viewBox='0 0 24 24' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round')
+    case name
+      when 'search'
+        circle(cx='10.5' cy='10.5' r='6.5')
+        path(d='M15.5 15.5 21 21')
+      when 'home' 
+        path(d='M4 11l8-7 8 7v9H4z')
+      when 'clock'
+        circle(cx='12' cy='12' r='9')
+        path(d='M12 7v5l3 2')
+      when 'spark'
+        path(d='M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z')
+      when 'user'
+        circle(cx='12' cy='8' r='4')
+        path(d='M4 21c0-4 4-6 8-6s8 2 8 6')
+      when 'chevron'
+        path(d='M9 5l7 7-7 7')
+

@@ -14,7 +14,6 @@
   gap: 60px;
   z-index: 30;
 
-  // línea vertical como en el diseño
   &::after {
     content: '';
     position: absolute;
@@ -53,3 +52,39 @@
 }
 
 .burger { display: none; }
+
+@include tokens.down(tokens.$bp-mobile) {
+  .burger {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 32px;
+    padding: 6px 2px;
+    cursor: pointer;
+    span { height: 2px; background: tokens.$text; border-radius: 2px; transition: transform .25s, opacity .2s; }
+  }
+
+  .sidebar {
+    inset: 0 auto 0 0;
+    width: 76px;
+    padding-top: 80px;
+    background: rgba(tokens.$bg, .96);
+    transform: translateX(-100%);
+    transition: transform .3s ease;
+    &::after { display: none; }
+    &__logo { display: none; }
+  }
+
+  .nav-toggle:checked {
+    ~ .sidebar { transform: none; }
+    ~ .burger {
+      span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      span:nth-child(2) { opacity: 0; }
+      span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    }
+  }
+}

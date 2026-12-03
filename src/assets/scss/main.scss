@@ -2,18 +2,9 @@
 //1440 
 //440 smarthpone
 
-// Poppins (Google font)
-// Azonix (font-face)
-// Urbanist (Google font)
-// Orbitron (google font)
-// SF Pro Rounded Reemplazada por Nunito (google font)
+@use '_typography.scss' as *;
 
-@font-face {
-  font-family: 'Azonix';
-  src: url('../assets/fonts/azonix/Azonix.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-}
+
 
 // ---- VARIABLES ----
 $color-bg: #000000;
@@ -29,9 +20,6 @@ $color-rt: #fa320a;
 $color-fb: #1877f2;
 $color-play-btn: #e50914;
 $color-nav-bg: rgba(0, 0, 0, 0.85);
-
-$font-body: "Poppins", sans-serif;
-$font-azonix: 'Azonix', sans-serif;
 
 $bp-mobile: 430px;
 $bp-tablet: 1024px;
@@ -49,25 +37,6 @@ $bp-desktop: 1440px;
 }
 @mixin tablet-up {
   @media (min-width: 768px) { @content; }
-}
-
-@mixin urbanist-font-regular {
-  font-family: "Urbanist", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 300;
-  font-style: normal;
-}
-
-@mixin poppins-regular {
-  font-family: "Poppins", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
-@mixin nunito{
-  font-family: "Nunito", sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
 }
 
 // ---- RESET & BASE ----

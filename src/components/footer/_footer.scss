@@ -1,0 +1,27 @@
+@use '../../assets/scss/tokens' as tokens;
+
+// ---------- Footer ----------
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 70px;
+  padding: 28px 40px 28px 42px;
+  font-size: 16px;
+  margin-left: 84px;
+
+  &__logo { font-size: 32px; letter-spacing: .02em; }
+  &__links a:hover { color: tokens.$red; }
+}
+
+@include tokens.down(tokens.$bp-mobile) {
+  .footer {
+    margin-top: 40px;
+    padding: 20px 16px 28px;
+    margin-left: 0;
+    &__rights { display: none; }
+    &__logo { font-size: 28px; }
+    &__links { font-size: 12px; }
+  }
+}

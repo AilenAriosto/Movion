@@ -1,0 +1,46 @@
+extends ./layout/_base.pug
+
+block title
+  | Actor | Movion
+
+block main
+
+  section.actor
+    img.actor__bg(src='./assets/images/movies/image22.png' alt='' width='1600' height='700')
+    .profile
+      figure.profile__id
+        img.profile__photo(src='https://picsum.photos/seed/henry-cavill-portrait/440/660' alt='Henry Cavill' width='440' height='660')
+        figcaption
+          h1.profile__name Henry Cavill
+          p.profile__role British actor
+
+      .profile__cards
+        article.panel.panel--about
+          h2.panel__title About
+          p Henry Cavill is a British actor best known for playing Superman in the DC Extended Universe films, starting with Man of Steel (2013). Born on May 5, 1983, in Jersey, Channel Islands, he's also famous for roles like Geralt of Rivia in The Witcher (Netflix) and August Walker in Mission: Impossible – Fallout (2018).
+          p Cavill is admired for his charisma, dedication to fitness, and passion for gaming — especially The Witcher and Warhammer 40K. Beyond his on-screen roles, he's known for being humble, disciplined, and deeply committed to his craft.
+
+        article.panel.panel--partner
+          h2.panel__title Partner
+          div.partner
+            img.partner__avatar(src='https://picsum.photos/seed/natalie-viscuso/120/120' alt='' width='60' height='60')
+            span.partner__name Natalie#[br]Viscuso
+
+        article.panel.panel--info
+          h2.panel__title Info
+          dl.info 
+            div 
+              dt Born: 
+              dd May 5, 1983  (age 42), Saint Helier, Jersey
+            div 
+              dt Siblings: 
+              dd Richard Dalgliesh Cavill
+              dd Charlie Cavill
+              dd Simon Cavill
+            div 
+              dt Parents: 
+              dd Marianne Cavill
+              dd Colin Cavill
+
+  +row('Top movies', topMovies, false)
+  +row('Movies and tv shows', moviesTv, true)

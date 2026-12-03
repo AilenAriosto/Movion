@@ -1,5 +1,7 @@
 /* tokens.css — Movion */
 
+@use '_typography.scss' as *;
+
 :root {
   /* Colores (paleta extraída de Figma) */
   --color-bg: #000000;
@@ -60,3 +62,26 @@ $bp-mobile: 640px;
 
 @mixin up($bp) { @media (min-width: #{$bp + 1}) { @content; } }
 @mixin down($bp) { @media (max-width: $bp) { @content; } }
+
+// ---------- Tokens ----------
+$bg: #050505;
+$text: #f2f2f2;
+$muted: #bdbdbd;
+$red: #c40d0d;
+$font: 'Outfit', system-ui, sans-serif;
+$font-display: 'Michroma', 'Outfit', sans-serif;
+
+$sidebar-w: 84px;
+$gap: 24px;
+$bp-tablet: 900px;
+$bp-mobile: 640px;
+
+@mixin down($bp) { @media (max-width: #{$bp}) { @content; } }
+
+@mixin glass {
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .09);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
