@@ -1,70 +1,19 @@
-mixin row(title, items)
-  section.row
-    header.row__head
-      h2.row__title= title
-      a.row__more(href='#' aria-label=`Ver más: ${title}`)
-        span.row__more-text See more
-          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
-            <path d="M0 0h24v24H0z" fill="none" />
-            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8 4l8 8l-8 8" />
-          </svg>
-    ul.row__list
-      each item in items
-        - const slug = item.toLowerCase().replace(/[^a-z0-9]+/g, '-')
-        li.card
-          a.card__link(href='#')
-            img.card__img(src=`https://picsum.photos/seed/${slug}/300/450` alt=item width='300' height='450' loading='lazy' draggable='false')
-            span.card__title= item
+extends ./layout/_base.pug
 
--
-  const sections = [
-    { title: 'New This Week', items: ['Last Seen Alive', 'Wick is Pain', 'Cleaner', 'Working Man', 'Night Always Comes'] },
-    { title: 'Action', items: ['Matrix', 'Gladiator', 'Flight Risk', 'Top Gun Maverick', 'Amateur'] },
-    { title: 'Adventure', items: ['Fountain of Youth', 'Lost City of Z', 'How to Train Your Dragon', 'Everest', 'Jumanji'] },
-    { title: 'Romance', items: ['The Map That Leads to You', 'Book Club', 'Anyone But You', 'My Oxford Year', 'Hit Man'] },
-    { title: 'Spy', items: ['Black Bag', 'Bridge of Spies', 'The November Man', 'Heart of Stone', 'Skyfall'] },
-    { title: 'Drama', items: ['The Lost Bus', 'Small Things Like These', 'El regreso de Ulises', 'Warfare', 'The Guilty'] },
-    { title: 'Coming Soon', items: ['Avengers Doomsday', 'Spider-Man Beyond the Spider-Verse', 'The Batman Part II', 'Fast X Part 2', 'Running Man'] }
-  ]
+block title
+	| Movion
 
-doctype html
-html(lang='en')
-  head
-    meta(charset='utf-8')
-    meta(name='viewport' content='width=device-width, initial-scale=1')
-    title Movion
-    link(rel='preconnect' href='https://fonts.googleapis.com')
-    link(rel='preconnect' href='https://fonts.gstatic.com' crossorigin)
-    link(rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap')
-    link(rel='stylesheet' href='./assets/css/styles_home.css')
-  body
-    input#nav-toggle.nav-toggle(type='checkbox' aria-hidden='true')
-    label.burger(for='nav-toggle' aria-label='Abrir menú')
-      span
-      span
-      span
+block main
+	section.hero
+		img.hero__bg(src='../dist/assets/images/banner.png' alt='' width='1600' height='700')
+		.hero__content
+			img.hero__brand(src='../dist/assets/images/logos/logo_netflix.png' alt='')
+			h1.hero__title
+				span.hero__title-a Money Heist
+			p.hero__text A criminal mastermind leads a team of skilled robbers to execute the biggest heist in history while battling law, loyalty, and love.
+			.hero__actions
+				a.btn.btn--primary(href='#') Play
+				a.btn.btn--link(href='#') Watch Trailer
 
-    include ./components/sidebar/_sidebar.pug
-
-    main.main
-      section.hero
-        img.hero__bg(src='../dist/assets/images/banner.png' alt='' width='1600' height='700')
-        .hero__content
-          img.hero__brand(src='../dist/assets/images/logos/logo_netflix.png' alt='')
-          h1.hero__title
-            span.hero__title-a Money Heist
-          p.hero__text A criminal mastermind leads a team of skilled robbers to execute the biggest heist in history while battling law, loyalty, and love.
-          .hero__actions
-            a.btn.btn--primary(href='#') Play
-            a.btn.btn--link(href='#') Watch Trailer
-
-      each section in sections
-        +row(section.title, section.items)
-
-      footer.footer
-        span.footer__logo Movion
-        span.footer__rights All right reserved
-        span.footer__links
-          a(href='#') Terms of Use
-          |  | 
-          a(href='#') Privacy Policy
+	each section in sections
+		+row(section.title, section.items)

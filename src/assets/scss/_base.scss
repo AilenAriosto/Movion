@@ -1,0 +1,27 @@
+@use '_tokens.scss' as tokens;
+@use '_typography.scss' as *;
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: tokens.$bg;
+  color: tokens.$text;
+  font-family: tokens.$font;
+  font-weight: 300;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+h1, h2, p, figure { margin: 0; }
+
+a:focus-visible, label:focus-visible {
+  outline: 2px solid tokens.$red;
+  outline-offset: 3px;
+}
+
+.icon { width: 26px; height: 26px; flex: none; }

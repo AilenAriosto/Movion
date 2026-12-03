@@ -1,67 +1,26 @@
 @use '_tokens.scss' as tokens;
-@use '../../components/sidebar/sidebar' as sidebar;
+@use '_typography.scss' as *;
 
 // ---------- Base ----------
-*, *::before, *::after { box-sizing: border-box; }
+@use '_base.scss' as *;
 
-html { scroll-behavior: smooth; }
+// ---------- Components ----------
+@use '../../components/sidebar/_sidebar' as *;
+@use '../../components/footer/_footer' as *;
 
-body {
-  margin: 0;
-  background: tokens.$bg;
-  color: tokens.$text;
-  font-family: tokens.$font;
-  font-weight: 300;
-  line-height: 1.4;
-  -webkit-font-smoothing: antialiased;
-}
+@use '../../components/card/_card' as *;
 
-img { display: block; max-width: 100%; }
-ul { list-style: none; margin: 0; padding: 0; }
-a { color: inherit; text-decoration: none; }
-h1, h2, p { margin: 0; }
 
-a:focus-visible, label:focus-visible {
-  outline: 2px solid tokens.$red;
-  outline-offset: 3px;
-}
-
-.icon { width: 26px; height: 26px; flex: none; }
-@mixin urbanist-font-regular {
-  font-family: "Urbanist", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 300;
-  font-style: normal;
-}
-
-@mixin poppins-regular {
-  font-family: "Poppins", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
-@mixin nunito{
-  font-family: "Nunito", sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Azonix';
-  src: url('../assets/fonts/azonix/Azonix.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-$font-body: "Poppins", sans-serif;
-$font-azonix: 'Azonix', sans-serif;
-
+// ---------- Layout ----------
+@use './layout/_actor' as *;
 
 
 // ---------- Layout principal ----------
 .main {
+  position: relative;
   margin-left: tokens.$sidebar-w;
   min-width: 0;
+  overflow: hidden;
 }
 
 // ---------- Hero ----------
@@ -198,8 +157,6 @@ $font-azonix: 'Azonix', sans-serif;
   }
 }
 
-
-
 // ---------- Filas de películas ----------
 .row {
   padding: 0 40px 0 42px;
@@ -211,9 +168,7 @@ $font-azonix: 'Azonix', sans-serif;
     justify-content: space-between;
     margin-bottom: 22px;
   }
-
-  &__title { font-size: 28px; font-weight: 300; }
-
+  
   &__more {
     display: inline-flex;
     align-items: center;
@@ -223,9 +178,9 @@ $font-azonix: 'Azonix', sans-serif;
     text-underline-offset: 4px;
     svg { display: none; width: 22px; height: 22px; }
     &:hover { color: tokens.$red; }
+    &--mobile-only { display: none; }
   }
 
-  // Desktop: cuadrícula de 5 columnas
   &__list {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -233,103 +188,20 @@ $font-azonix: 'Azonix', sans-serif;
   }
 }
 
-.card {
-  &__link {
-    position: relative;
-    display: block;
-    aspect-ratio: 2 / 3;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 0 22px rgba(255, 255, 255, .12);
-    transition: transform .25s, box-shadow .25s;
-
-    &:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 0 26px rgba(196, 13, 13, .5);
-    }
-  }
-
-  &__img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    user-select: none;
-  }
-
-  &__title {
-    position: absolute;
-    inset: auto 0 0 0;
-    padding: 36px 12px 12px;
-    font-size: 15px;
-    font-weight: 500;
-    background: linear-gradient(0deg, rgba(0, 0, 0, .85), transparent);
-  }
-}
-
-// ---------- Footer ----------
-.footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 70px;
-  padding: 28px 40px 28px 42px;
-  font-size: 16px;
-
-  &__logo { font-size: 32px; letter-spacing: .02em; }
-  &__links a:hover { color: tokens.$red; }
-}
-
 // ---------- Tablet ----------
 @include tokens.down(tokens.$bp-tablet) {
   .row {
     padding: 0 28px;
     &__list { grid-template-columns: repeat(3, 1fr); }
-    // en 3 columnas solo se muestran 3 para no dejar huecos
     .card:nth-child(n+4) { display: none; }
   }
 }
 
 // ---------- Mobile ----------
 @include tokens.down(tokens.$bp-mobile) {
-  .main { margin-left: 0; }
+  .main { margin-left: 0;padding-top: 64px; }
+  .backdrop { height: 360px; width: 100%; opacity: .2; }
 
-  // Menú hamburguesa
-  .burger {
-    position: fixed;
-    top: 16px;
-    left: 16px;
-    z-index: 40;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    width: 32px;
-    padding: 6px 2px;
-    cursor: pointer;
-    span { height: 2px; background: tokens.$text; border-radius: 2px; transition: transform .25s, opacity .2s; }
-  }
-
-  .sidebar {
-    inset: 0 auto 0 0;
-    width: 76px;
-    padding-top: 80px;
-    background: rgba(tokens.$bg, .96);
-    transform: translateX(-100%);
-    transition: transform .3s ease;
-    &::after { display: none; }
-    &__logo { display: none; }
-  }
-
-  .nav-toggle:checked {
-    ~ .sidebar { transform: none; }
-    ~ .burger {
-      span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-      span:nth-child(2) { opacity: 0; }
-      span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-    }
-  }
-
-  // Hero: contenido abajo, sobre la imagen
   .hero {
     min-height: 480px;
     align-items: flex-end;
@@ -353,8 +225,8 @@ $font-azonix: 'Azonix', sans-serif;
     &__title { font-size: 26px; }
     &__more-text { display: none; }
     &__more { text-decoration: none; .icon { display: block; } }
+    &__more--mobile-only { display: inline-flex; }
 
-    // Carrusel deslizable con el dedo
     &__list {
       display: flex;
       gap: 14px;
@@ -367,23 +239,6 @@ $font-azonix: 'Azonix', sans-serif;
       scrollbar-width: none;
       &::-webkit-scrollbar { display: none; }
     }
-
-    .card,
-    .card:nth-child(n+4) {
-      display: block; // anula el ocultado de tablet
-      flex: 0 0 56%;
-      scroll-snap-align: start;
-    }
-  }
-
-  .card__link:hover { transform: none; }
-
-  .footer {
-    margin-top: 40px;
-    padding: 20px 16px 28px;
-    &__rights { display: none; }
-    &__logo { font-size: 28px; }
-    &__links { font-size: 12px; }
   }
 }
 
