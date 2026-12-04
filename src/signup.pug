@@ -1,0 +1,42 @@
+include ./components/forms/auth-form
+
+-
+  const posters = [
+    { seed: 'login-dune' },
+    { seed: 'login-interstellar' },
+    { seed: 'login-matrix' },
+    { seed: 'login-blade-runner' },
+    { seed: 'login-dark-knight' },
+    { seed: 'login-avatar', featured: true },
+    { seed: 'login-inception' },
+    { seed: 'login-alien' },
+    { seed: 'login-tenet' }
+  ]
+
+doctype html
+html(lang='en')
+  head
+    meta(charset='utf-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1')
+    title Log in — Movion
+    link(rel='preconnect' href='https://fonts.googleapis.com')
+    link(rel='preconnect' href='https://fonts.gstatic.com' crossorigin)
+    link(rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Urbanist:wght@300;400;500&display=swap')
+    link(href="./assets/css/styles.css" rel="stylesheet")
+  body
+    svg(width='0' height='0' aria-hidden='true' focusable='false' style='position:absolute')
+      clipPath#poster-arc(clipPathUnits='objectBoundingBox')
+        path(d='M0 0.04 Q0.5 -0.04 1 0.04 L1 1 Q0.5 0.92 0 1 Z')  
+    main.login
+      h1.login__title Step into the future
+
+      .login__stage
+        ul.showcase(aria-hidden='true')
+          each poster in posters
+            li.showcase__item(class=poster.featured ? 'is-featured' : null)
+              img.showcase__img(src=`https://picsum.photos/seed/${poster.seed}/300/530` alt='' width='300' height='530' loading='lazy' draggable='false')
+
+        +signupForm({ action: '/api/signup', switchHref: './login.html' })
+
+    script(src='./assets/scripts/login.js' defer)
+    script(src='./assets/scripts/auth-form.js' defer)
