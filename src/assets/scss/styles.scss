@@ -13,6 +13,9 @@
 
 // ---------- Layout ----------
 @use './layout/_actor' as *;
+@use './layout/_movie_detail' as *;
+@use './layout/_profile_page' as *;
+@use './layout/_login' as *;
 
 
 // ---------- Layout principal ----------
@@ -30,6 +33,7 @@
   display: flex;
   align-items: center;
   overflow: hidden;
+  padding: 40px 60px;
 
   &__bg {
     position: absolute;
@@ -51,7 +55,6 @@
   &__content {
     position: relative;
     z-index: 1;
-    padding: 40px 0 40px 42px;
     max-width: 520px;
   }
 
@@ -159,7 +162,7 @@
 
 // ---------- Filas de películas ----------
 .row {
-  padding: 0 40px 0 42px;
+  padding: 0 60px 40px 60px;
   margin-top: 36px;
 
   &__head {
@@ -191,7 +194,7 @@
 // ---------- Tablet ----------
 @include tokens.down(tokens.$bp-tablet) {
   .row {
-    padding: 0 28px;
+    padding: 0 0 0 28px;
     &__list { grid-template-columns: repeat(3, 1fr); }
     .card:nth-child(n+4) { display: none; }
   }
@@ -205,6 +208,7 @@
   .hero {
     min-height: 480px;
     align-items: flex-end;
+    padding: 20px 38px;
     &::after {
       background: linear-gradient(0deg, tokens.$bg 8%, rgba(tokens.$bg, .1) 70%);
     }
@@ -218,7 +222,7 @@
   .btn { font-size: 22px; &--primary { padding: 6px 40px; } }
 
   .row {
-    padding: 0;
+    padding: 0 0 0 20px;
     margin-top: 28px;
 
     &__head { padding: 0 16px; margin-bottom: 16px; }
@@ -230,8 +234,9 @@
     &__list {
       display: flex;
       gap: 14px;
-      padding: 8px 16px 18px;
+      // padding: 8px 16px 18px;
       overflow-x: auto;
+      padding: 10px;
       overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory;
       scroll-padding-inline: 16px;
@@ -245,3 +250,6 @@
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+
+

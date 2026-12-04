@@ -1,0 +1,141 @@
+@use '../_tokens.scss' as tokens;
+@use '../_typography.scss' as *;
+
+// ---------- Layout ----------
+.page {
+  position: relative;
+  min-height: 100vh;
+  padding: 56px 32px;
+  overflow: hidden;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  opacity: .28;
+  filter: blur(2px);
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+}
+
+.profile {
+  position: relative;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+// ---------- Identidad ----------
+.identity {
+  &__photo {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 0 28px rgba(255, 255, 255, .1);
+  }
+
+  &__name {
+    margin-top: 14px;
+    font-family: tokens.$font;
+    font-size: 15px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+
+  &__role {
+    margin-top: 2px;
+    font-family: tokens.$font;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: tokens.$muted;
+  }
+}
+
+// ---------- Paneles ----------
+.profile__details {
+  display: grid;
+  gap: 16px;
+  align-self: stretch;
+  align-content: space-between; // el panel "About" crece y las estadísticas quedan abajo
+  grid-template-rows: 1fr auto;
+}
+
+.panel {
+  @include tokens.glass;
+  padding: 18px 22px;
+  font-size: 13px;
+
+  &__title { font-size: 18px; font-weight: 400; margin-bottom: 10px; }
+  p { color: tokens.$muted; }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.7fr;
+  gap: 14px;
+}
+
+.stat {
+  padding: 14px 18px;
+  font-size: 13px;
+
+  dt { color: tokens.$muted; font-size: 12px; }
+  dd { margin-top: 2px; font-weight: 400; }
+}
+
+.stat-pair {
+  @include tokens.glass;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 14px 0;
+  text-align: center;
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+    dt { color: tokens.$muted; font-size: 12px; }
+    dd { font-weight: 400; }
+
+    & + & { border-left: 1px solid rgba(255, 255, 255, .35); }
+  }
+}
+
+// ---------- Tablet ----------
+@include tokens.down(900px) {
+  .profile { grid-template-columns: 190px minmax(0, 1fr); }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat-pair { grid-column: 1 / -1; }
+}
+
+// ---------- Mobile ----------
+@include tokens.down(tokens.$bp-mobile) {
+  .page { padding: 48px 16px 40px; }
+  .backdrop { height: 360px; }
+
+  .profile {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .identity {
+    &__name { margin-top: 18px; font-size: 18px; }
+    &__role { font-size: 13px; }
+  }
+
+  .profile__details { grid-template-rows: auto auto; }
+
+  .panel { padding: 16px 18px; font-size: 12px; &__title { font-size: 16px; } }
+
+  .stats { gap: 12px; }
+}

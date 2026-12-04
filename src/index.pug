@@ -1,164 +1,109 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Movion — A New Way to Explore Cinema</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./src/styles/main.css" />
-</head> 
+doctype html
+html(lang="es")
+	head
+		meta(charset="UTF-8")
+		meta(content="width=device-width, initial-scale=1.0" name="viewport")
+		title Movion — A New Way to Explore Cinema
+		link(href="https://fonts.googleapis.com"  rel="preconnect")
+		link(crossorigin="" href="https://fonts.gstatic.com" rel="preconnect")
+		link(rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap")
+		link(rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap")
+		link(rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap")
+		link(rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap")
+		link(href="./assets/css/main.css" rel="stylesheet")
+	body
+		header.header
+			a.header__logo(href='#')
+				img(alt='Movion' src='./assets/images/logos/logo.svg')
 
-<body>
+			nav.header__nav.header__nav--desktop(aria-label='Principal')
+				a.header__btn.header__btn--signup(href='#') Sign up
+				a.header__btn.header__btn--login(href='#') Log in
 
-  <header class="header">
-    <a href="#" class="header__logo">
-      <img src="./src/assets/images/logos/logo.svg" alt="Logo">
-    </a>
-    
-    <nav class="header__nav header__nav--desktop">
-      <a href="#" class="header__btn header__btn--signup">Sign up</a>
-      <a href="#" class="header__btn header__btn--login">Log in</a>
-    </nav>
+			button.hamburger(type='button' aria-expanded='false' aria-controls='mobile-menu' aria-label='Menu')
+				img(alt='' src='./assets/images/icons/burguer.svg')
 
-    <button class="hamburger" aria-label="Menu" aria-expanded="false">
-      <img src="./src/assets/images/icons/burguer.svg" alt="">
-    </button>
-  </header>
-
-  <main>
-
-    <section class="hero" aria-label="Hero - Gravity">
-  
-      <h1 class="hero__headline"> A new way to <br> explore cinema. </h1>
-  
-      <div class="hero__info">
-        <div class="release" role="complementary" aria-label="Release date">
-          <span class="release__title">Release date:</span>
-          <span class="release__date">October 4, 2013</span>
-          <span class="release__country">(Canada)</span>
-        </div>
-        <div class="ratings" role="complementary" aria-label="Movie ratings">
-          <div class="ratings__item">
-            <div class="ratings__source">
-              <img src="./src/assets/images/icons/imdb.svg" alt="">
-              <span>IMDb</span>
-            </div>
-            <span class="ratings__score">7.7/10</span>
-          </div>
-          <div class="ratings__item">
-            <div class="ratings__source">
-              <img src="./src/assets/images/icons/rotten.svg" alt="">
-              <span>Rotten Tomatoes</span>
-            </div>
-            <span class="ratings__score">98%</span>
-          </div>
-          <div class="ratings__item">
-            <div class="ratings__source">
-              <img src="./src/assets/images/icons/facebook.svg" alt="">
-              <span>Facebook</span>
-            </div>
-            <span class="ratings__score">4/5</span>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <section class="preview" aria-hidden="true" aria-label="preview">
-      <h2 class="preview__text">Your movie journey, simplified.</h2>
-      <img class="preview__image" src="./src/assets/images/backgrounds/capture.png" alt="">
-    </section>
-
-    <section class="posters" aria-label="Featured movies">
-      <div class="fan-container">
-        <div class="pivot">
-
-          <div class="poster">
-            <img src="./src/assets/images/movies/movie1.jpg" alt="Movie 1">
-          </div>
-
-          <div class="poster">
-            <img src="./src/assets/images/movies/movie2.jpg" alt="Movie 2">
-          </div>
-
-          <div class="poster">
-            <img src="./src/assets/images/movies/movie3.jpg" alt="Movie 3">
-          </div>
-
-          <div class="poster">
-            <img src="./src/assets/images/movies/movie4.jpg" alt="Movie 4">
-          </div>
-
-          <div class="poster">
-            <img src="./src/assets/images/movies/movie5.jpg" alt="Movie 5">
-          </div>
-
-          <div class="poster">
-            <img src="./src/assets/images/movies/movie6.jpg" alt="Movie 6">
-          </div>
-
-          <div class="poster">
-            <img src="./src/assets/images/movies/movie7.jpg" alt="Movie 7">
-          </div>
-
-          <div class="poster">
-            <img src="./src/assets/images/movies/movie8.jpg" alt="Movie 8">
-          </div>
-
-          <div class="poster">
-            <img src="./src/assets/images/movies/movie9.jpg" alt="Movie 9">
-          </div>
-
-        </div>
-      </div>
-
-      <h2 class="tagline">Step into a world of<br>endless stories.</h2>
-    </section>
-
-    <section class="stats" aria-label="Stats">
-      <h2 class="stats__text">Join now<br>Get started</h2>
-    
-        <div class="stats__grid">
-          <div class="stats__item">
-            <p class="stats__value">2.3 M</p>
-            <p class="stats__label">Current Users</p>
-          </div>
-          <div class="stats__item">
-            <p class="stats__value">47K</p>
-            <p class="stats__label">Online users</p>
-          </div>
-          <div class="stats__item">
-            <p class="stats__value">836K</p>
-            <p class="stats__label">Pro Users</p>
-          </div>
-          <div class="stats__item">
-            <p class="stats__value">358K</p>
-            <p class="stats__label">New Users</p>
-          </div>
-        </div>
-    
-    </section>
-
-  
-    <footer class="footer">
-      <a href="#" class="footer__logo">
-        <img src="./src/assets/images/logos/logo.svg" alt="Logo">
-      </a>
-      <p class="footer__copy">All right reserved</p>
-      <nav class="footer__links" aria-label="Legal">
-        <a href="#">Terms of Use</a>
-        <a href="#">Privacy Policy</a>
-      </nav>
-    </footer>
-
-  </main>
-
-
-  <script src="./src/scripts/main.js"></script>
-</body>
-</html>
+			nav#mobile-menu.mobile-menu(aria-label='Menú móvil')
+				a.header__btn.header__btn--signup(href='#') Sign up
+				a.header__btn.header__btn--login(href='#') Log in
+		main
+			section.hero(aria-label="Hero - Gravity")
+				h1(class="hero__headline")
+					| A new way to
+					br
+					| explore cinema.
+				div(class="hero__info")
+					.release(aria-label="Release date" role="complementary")
+						span(class="release__title") Release date:
+						span(class="release__date") October 4, 2013
+						span(class="release__country") (Canada)
+					.ratings(aria-label="Movie ratings" role="complementary")
+						div(class="ratings__item")
+							div(class="ratings__source")
+								img(alt="" src="./assets/images/icons/imdb.svg")
+								span IMDb
+							span(class="ratings__score") 7.7/10
+						div(class="ratings__item")
+							div(class="ratings__source")
+								img(alt="" src="./assets/images/icons/rotten.svg")
+								span Rotten Tomatoes
+							span(class="ratings__score") 98%
+						div(class="ratings__item")
+							div(class="ratings__source")
+								img(alt="" src="./assets/images/icons/facebook.svg")
+								span Facebook
+							span(class="ratings__score") 4/5
+			section.preview(aria-label="preview" aria-hidden="true")
+				h2(class="preview__text") Your movie journey, simplified.
+				img(alt="" src="./assets/images/backgrounds/banner.png" class="preview__image")
+			section.posters(aria-label="Featured movies")
+				.fan-container
+					.pivot
+						.poster
+							img(alt="Movie 1" src="./assets/images/movies/movie1.jpg")
+						.poster
+							img(alt="Movie 2" src="./assets/images/movies/movie2.jpg")
+						.poster
+							img(alt="Movie 3" src="./assets/images/movies/movie3.jpg")
+						.poster
+							img(alt="Movie 4" src="./assets/images/movies/movie4.jpg")
+						.poster
+							img(alt="Movie 5" src="./assets/images/movies/movie5.jpg")
+						.poster
+							img(alt="Movie 6" src="./assets/images/movies/movie6.jpg")
+						.poster
+							img(alt="Movie 7" src="./assets/images/movies/movie7.jpg")
+						.poster
+							img(alt="Movie 8" src="./assets/images/movies/movie8.jpg")
+						.poster
+							img(alt="Movie 9" src="./assets/images/movies/movie9.jpg")
+				h2.tagline
+					| Step into a world of
+					br
+					| endless stories.
+			section.stats(aria-label="Stats")
+				h2(class="stats__text")
+					| Join now
+					br
+					| Get started
+				div(class="stats__grid")
+					div(class="stats__item")
+						p(class="stats__value") 2.3 M
+						p(class="stats__label") Current Users
+					div(class="stats__item")
+						p(class="stats__value") 47K
+						p(class="stats__label") Online users
+					div(class="stats__item")
+						p(class="stats__value") 836K
+						p(class="stats__label") Pro Users
+					div(class="stats__item")
+						p(class="stats__value") 358K
+						p(class="stats__label") New Users
+			footer.footer
+				a(class="footer__logo" href="#")
+					img(alt="Logo" src="./assets/images/logos/logo.svg")
+				p(class="footer__copy") All right reserved
+				nav(aria-label="Legal" class="footer__links")
+					a(href="#") Terms of Use
+					a(href="#") Privacy Policy
+		script(src="./assets/scripts/main.js")

@@ -34,3 +34,11 @@ mixin icon(name)
       when 'chevron'
         path(d='M9 5l7 7-7 7')
 
+mixin person(name, role)
+  - const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  li.person
+    a.person__link(href='#')
+      img.person__avatar(src=`https://picsum.photos/seed/${slug}/120/120` alt='' width='48' height='48' loading='lazy')
+      span.person__text
+        span.person__name= name
+        span.person__role= role
