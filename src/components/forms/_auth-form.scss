@@ -1,0 +1,147 @@
+// _auth-form.scss — estilos del componente de formulario (login / sign up)
+//
+// Uso:  @use '../auth-form/auth-form';
+// Colores configurables:
+//   @use '../auth-form/auth-form' with ($auth-accent: #05909A, $auth-error: #ff6b6b);
+//
+// El componente NO decide dónde va en la página: posición y ancho los define cada
+// página (ej. `.login__stage > .auth-form { position: absolute; width: 30%; }`).
+// Hereda la tipografía del body (font: inherit).
+
+$auth-text: #fff !default;
+$auth-accent: #05909A !default;
+$auth-error: #ff6b6b !default;
+$auth-bp-mobile: 767px !default;
+
+.auth-form {
+  padding: 2rem;
+  color: $auth-text;
+  border: 1px solid rgba(255, 255, 255, .65);
+  border-radius: 1.75rem;
+  background: rgba(8, 8, 8, .55);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px); // difumina lo que quede detrás (ej. un póster)
+
+  // Enlace a la otra pantalla ("Create account" / "login")
+  &__switch {
+    display: block;
+    text-align: right;
+    font-size: .7rem;
+    transition: color .2s;
+    &:hover { color: $auth-accent; }
+  }
+
+  &__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    min-width: 0;
+    margin: 50px 0;
+    padding: 0 40px;
+    border: 0;
+  }
+
+  &__error {
+    margin-top: 1.1rem;
+    text-align: center;
+    color: $auth-error;
+    font-size: .75rem;
+    font-weight: 400;
+    line-height: 1.3;
+    &:empty { display: none; }
+  }
+
+  &__submit {
+    display: block;
+    margin: 1.9rem auto 0;
+    padding: .3rem 2rem;
+    font: inherit;
+    font-weight: 400;
+    color: $auth-text;
+    background: linear-gradient(180deg, #2a2a2a, #0b0b0b);
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .6);
+    cursor: pointer;
+    transition: border-color .2s, transform .2s;
+
+    &:hover { border-color: $auth-accent; transform: translateY(-1px); }
+    &:focus-visible { outline: 2px solid $auth-accent; outline-offset: 3px; }
+  }
+
+  // Texto solo para lectores de pantalla (título y legend)
+  &__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+// Campos lado a lado (ej. Name | LastName)
+.auth-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(1rem, 4.7vw, 5.5rem);
+}
+
+.auth-field {
+  &__label {
+    display: block;
+    font-size: 1.05rem;
+  }
+
+  &__input {
+    width: 100%;
+    padding: .55rem 0 .45rem;
+    font: inherit;
+    font-weight: 400;
+    color: $auth-text;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .75);
+    border-radius: 0;
+    transition: border-color .2s, box-shadow .2s;
+
+    &:focus {
+      outline: none;
+      border-color: $auth-accent;
+      box-shadow: 0 1px 0 $auth-accent;
+    }
+
+    // Autocompletado del navegador sin fondo claro
+    &:-webkit-autofill {
+      -webkit-text-fill-color: $auth-text;
+      -webkit-box-shadow: 0 0 0 100px #111 inset;
+    }
+
+    // Va después de :focus para que el error se vea también con el campo enfocado
+    &[aria-invalid='true'] {
+      border-color: $auth-error;
+      box-shadow: 0 1px 0 $auth-error;
+    }
+  }
+
+  &__error {
+    margin-top: .35rem;
+    color: $auth-error;
+    font-size: .75rem;
+    font-weight: 400;
+    line-height: 1.3;
+    &:empty { display: none; }
+  }
+}
+
+@media (max-width: #{$auth-bp-mobile}) {
+  .auth-form {
+    padding: 1.25rem 1.5rem 1.5rem;
+
+    &__fields { gap: 1.5rem; margin: 1.5rem 0; padding: 0 1rem; }
+    &__submit { margin-top: 1.5rem; }
+  }
+
+  .auth-field-row { gap: 1.5rem 1.25rem; }
+  .auth-field__label { font-size: .95rem; }
+}

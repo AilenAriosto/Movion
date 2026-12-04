@@ -149,14 +149,14 @@ a {
   min-height: 600px;
   overflow: hidden;
   padding: 3.25rem 3rem 0 3rem;
-  background-image: url('../assets/images/backgrounds/movie.png');
+  background-image: url('../images/backgrounds/movie.png');
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: cover;
 
   @include mobile {
     max-height: 100svh;
-    background-image: url('../assets/images/backgrounds/movie-responsive.png');
+    background-image: url('../images/backgrounds/movie-responsive.png');
     padding: 22px;
   }
 
@@ -651,4 +651,205 @@ a {
   &--5 { background: linear-gradient(135deg, #0d2b1d 0%, #1a5c3a 100%); }
   &--6 { background: linear-gradient(135deg, #2b1a0d 0%, #5c3a1a 100%); }
   &--7 { background: linear-gradient(135deg, #1a0d2b 0%, #3a1a5c 100%); }
+}
+
+
+//------------------- Codigo actualizado-------------------------
+// _responsive.scss
+// Importar AL FINAL de main.scss (después de todos los demás parciales),
+// porque pisa reglas de igual especificidad.
+
+$bp-mobile: 767px;
+$bp-tablet: 1024px;
+$bp-laptop: 1199px;
+
+@mixin down($bp) { @media (max-width: #{$bp}) { @content; } }
+
+// ---------------------------------------------------------------
+// Abanico de pósters: escala fluida
+// El abanico original está armado en px (pósters de 290 × 449, márgenes y
+// transform-origin ajustados a mano), así que en pantallas angostas se
+// salía del viewport. En vez de reescribir los 9 pósters, se escala el
+// pivote completo con un número sin unidades: 100vw / --fan-ref.
+// ---------------------------------------------------------------
+.fan-container {
+  --fan-ref: 1560px;   // ancho de viewport en el que el abanico está a escala 1.
+                       // Más chico = abanico más grande. Ajustar a ojo.
+  --fan-scale: .3;     // fallback para navegadores sin tan()/atan2()
+
+  @supports (width: calc(tan(atan2(1px, 1px)) * 1px)) {
+    --fan-scale: tan(atan2(100vw, var(--fan-ref)));
+  }
+}
+
+@include down($bp-laptop) {
+  .posters { overflow-x: clip; }
+
+  .fan-container { height: calc(560px * var(--fan-scale)); }
+
+  .pivot {
+    bottom: calc(-150px * var(--fan-scale));
+    transform: translateX(-50%) scale(var(--fan-scale));
+    transform-origin: 0 0;
+  }
+}
+
+// ---------------------------------------------------------------
+// Tablet (768 – 1024)
+// ---------------------------------------------------------------
+@include down($bp-tablet) {
+  // 23vh dejaba el cuadro de datos en cualquier lado según la altura de pantalla
+  .hero__info { right: 2rem; bottom: 2rem; }
+  .preview { padding: 3rem 2rem; }
+  .stats__grid { margin-top: 5rem; }
+}
+
+// ---------------------------------------------------------------
+// Menú móvil (el botón hamburguesa antes no abría nada y
+// "Sign up" / "Log in" quedaban inaccesibles en mobile)
+// ---------------------------------------------------------------
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 90; // debajo del header (100) para que la hamburguesa siga visible
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  background: rgba(0, 0, 0, .96);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility .25s;
+
+  &.is-open { opacity: 1; visibility: visible; }
+
+  @media (min-width: #{$bp-mobile + 1}) { display: none; }
+}
+
+body.menu-open { overflow: hidden; }
+
+// ---------------------------------------------------------------
+// Mobile (≤ 767)
+// ---------------------------------------------------------------
+@include down($bp-mobile) {
+  :root {
+    // Los títulos usaban 36px fijos con una fuente muy ancha (Azonix):
+    // "EXPLORE CINEMA." no entra en una línea en 375px.
+    --fs-hero: clamp(1.125rem, 5.4vw, 2rem);
+    --fs-title: clamp(1rem, 4.2vw, 1.75rem);
+  }
+
+  // Header
+  .header { padding: 1.25rem 1.5rem; }
+  .header__logo img { height: 28px; width: auto; }
+
+  .hamburger {
+    min-width: 44px; // área táctil mínima
+    min-height: 44px;
+    margin-right: -.5rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // Hero
+  .hero {
+    height: 100vh;
+    height: 100svh; // evita el salto de la barra del navegador en iOS/Android
+    min-height: 560px;
+    max-height: none;
+    padding: 5.5rem 1.5rem 0;
+  }
+
+  .hero__headline {
+    height: auto;
+    margin: 0;
+    padding-top: clamp(2rem, 12svh, 6rem); // antes: margin-top fijo de 12rem
+    align-items: flex-start;
+    justify-content: center;
+    text-align: center;
+    font-size: var(--fs-hero);
+    line-height: 1.25;
+  }
+
+  // Preview
+  .preview { padding: 3rem 1rem 2rem; }
+
+  .preview__text {
+    margin: 0 0 1.5rem; // antes: margin-top 12rem copiado del hero
+    font-size: var(--fs-title);
+    text-wrap: balance;
+  }
+
+  .preview__image { border-radius: 1rem; }
+
+  // Pósters
+  .posters { padding: 2rem 0 2.5rem; }
+
+  .tagline {
+    width: auto;
+    height: auto;
+    margin: 2rem 1rem 0;
+    font-size: var(--fs-title);
+    text-wrap: balance;
+  }
+
+  // Stats
+  .stats { padding: 3rem 1.5rem; }
+
+  .stats__text {
+    width: auto;
+    height: auto;
+    margin: 0;
+    font-size: var(--fs-title);
+    text-wrap: balance;
+  }
+
+  .stats__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem 1rem;
+    margin-top: 3rem; // antes: 9rem
+  }
+
+  .stats__value {
+    // el mínimo anterior (74px) desbordaba la columna con "836K"
+    font-size: clamp(2.5rem, 12vw, 4rem);
+    margin-bottom: .5rem;
+    text-shadow: 0 0 6px rgba(255, 255, 255, .9), 0 0 30px rgba(255, 255, 255, .5);
+  }
+
+  .stats__label { font-size: clamp(.95rem, 4vw, 1.25rem); }
+
+  // Footer: logo a la izquierda y links a la derecha, como en el diseño
+  .footer {
+    flex-direction: row;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem 1.75rem;
+    text-align: left;
+  }
+
+  .footer__logo img { height: 28px; width: auto; }
+  .footer__copy { display: none; }
+
+  .footer__links {
+    gap: .75rem;
+    font-size: .75rem;
+
+    a + a::before { content: '|'; margin-right: .75rem; }
+  }
+}
+
+// ---------------------------------------------------------------
+// Accesibilidad
+// ---------------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .stats__item { opacity: 1; }
 }

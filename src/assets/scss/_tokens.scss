@@ -38,15 +38,6 @@
   --radius-pill: 999px;
 }
 
-/*
-  Breakpoints (anotados, no pueden ser variables CSS):
-  Las variables CSS no se pueden usar dentro de @media, por eso quedan como
-  comentario. En la semana 5 pasan a un mapa de Sass.
-  - mobile: • iPhone 16 Pro Max ___ px   (ancho del frame mobile en Figma)
-  - tablet: • Surface Pro 8 ___ px
-  - desktop:  • MacBook Pro 14”___ px
-*/
-
 // ---------- Tokens ----------
 $bg: #050505;
 $text: #f2f2f2;
@@ -54,6 +45,7 @@ $muted: #b9b9b9;
 $red: #640005;
 $red-dark: #BE0010;
 $font: 'Outfit', system-ui, sans-serif;
+$teal: #05909A;
 
 $sidebar-w: 84px;
 $gap: 24px;
@@ -63,25 +55,15 @@ $bp-mobile: 640px;
 @mixin up($bp) { @media (min-width: #{$bp + 1}) { @content; } }
 @mixin down($bp) { @media (max-width: $bp) { @content; } }
 
-// ---------- Tokens ----------
-$bg: #050505;
-$text: #f2f2f2;
-$muted: #bdbdbd;
-$red: #c40d0d;
-$font: 'Outfit', system-ui, sans-serif;
-$font-display: 'Michroma', 'Outfit', sans-serif;
-
-$sidebar-w: 84px;
-$gap: 24px;
-$bp-tablet: 900px;
-$bp-mobile: 640px;
-
-@mixin down($bp) { @media (max-width: #{$bp}) { @content; } }
-
 @mixin glass {
   background: rgba(255, 255, 255, .06);
   border: 1px solid rgba(255, 255, 255, .09);
   border-radius: 18px;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+}
+
+@mixin hide-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
 }

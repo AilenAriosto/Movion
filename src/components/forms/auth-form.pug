@@ -1,0 +1,90 @@
+//- auth-form.pug — componente de formulario de autenticación (login / sign up)
+//-
+//- Uso:
+//-   include ../auth-form/auth-form
+//-   +loginForm({ action: '/api/login', switchHref: '/signup' })
+//-   +signupForm({ action: '/api/signup', switchHref: '/login' })
+//-
+//- Para otro formulario (recuperar contraseña, etc.) usar +authForm({...}) directamente.
+//- Se le pueden sumar clases de página: +loginForm()(class='login__form')
+//- Estilos: _auth-form.scss · Validación: auth-form.js
+
+//- Campo con label, input y contenedor de error enlazado por aria-describedby
+//- f: { name, label, type?, autocomplete, minlength?, required?, errors?: { required, type, short } }
+mixin authField(prefix, f)
+  - const id = `${prefix}-${f.name}`
+  .auth-field
+    label.auth-field__label(for=id)= f.label
+    input.auth-field__input(
+      id=id
+      type=f.type || 'text'
+      name=f.name
+      autocomplete=f.autocomplete
+      required=f.required !== false
+      minlength=f.minlength
+      aria-describedby=`${id}-error`
+      data-error-required=f.errors && f.errors.required
+      data-error-type=f.errors && f.errors.type
+      data-error-short=f.errors && f.errors.short
+    )
+    p.auth-field__error(id=`${id}-error` aria-live='polite')
+
+//- c: { id, title, legend, switchLabel, switchHref, submitLabel, action?, method?, fields }
+//-    fields: lista de campos; un ítem que sea un array se muestra en una fila (columnas)
+mixin authForm(c)
+  //- novalidate: los mensajes los maneja auth-form.js (los nativos son genéricos)
+  form.auth-form(action=c.action || '#' method=c.method || 'post' novalidate data-auth-form aria-labelledby=`${c.id}-heading`)&attributes(attributes)
+    h2.auth-form__sr(id=`${c.id}-heading`)= c.title
+    a.auth-form__switch(href=c.switchHref || '#')= c.switchLabel
+
+    fieldset.auth-form__fields
+      legend.auth-form__sr= c.legend
+      each item in c.fields
+        if Array.isArray(item)
+          .auth-field-row
+            each f in item
+              +authField(c.id, f)
+        else
+          +authField(c.id, item)
+
+    //- Error general (ej. credenciales incorrectas): vacío no se ve; al insertarle texto, role="alert" lo anuncia
+    p.auth-form__error(id=`${c.id}-error` role='alert')
+
+    button.auth-form__submit(type='submit')= c.submitLabel
+
+//- ---------- Variantes ----------
+mixin loginForm(opts)
+  - const o = Object.assign({ id: 'login', action: '#', switchHref: '#' }, opts)
+  +authForm({
+    id: o.id,
+    action: o.action,
+    title: 'Log in',
+    legend: 'Account credentials',
+    switchLabel: 'Create account',
+    switchHref: o.switchHref,
+    submitLabel: 'Login',
+    fields: [
+      { name: 'username', label: 'Username', autocomplete: 'username', errors: { required: 'Enter your username.' } },
+      { name: 'password', label: 'Password', type: 'password', autocomplete: 'current-password', errors: { required: 'Enter your password.' } }
+    ]
+  })&attributes(attributes)
+
+mixin signupForm(opts)
+  - const o = Object.assign({ id: 'signup', action: '#', switchHref: '#' }, opts)
+  +authForm({
+    id: o.id,
+    action: o.action,
+    title: 'Sign up',
+    legend: 'Create your account',
+    switchLabel: 'login',
+    switchHref: o.switchHref,
+    submitLabel: 'Sign up',
+    fields: [
+      [
+        { name: 'firstName', label: 'Name', autocomplete: 'given-name', errors: { required: 'Enter your name.' } },
+        { name: 'lastName', label: 'LastName', autocomplete: 'family-name', errors: { required: 'Enter your last name.' } }
+      ],
+      { name: 'email', label: 'Email', type: 'email', autocomplete: 'email', errors: { required: 'Enter your email.', type: 'Enter a valid email address.' } },
+      { name: 'password', label: 'Password', type: 'password', autocomplete: 'new-password', minlength: 8, errors: { required: 'Create a password.', short: 'Use at least 8 characters.' } }
+    ]
+  })&attributes(attributes)

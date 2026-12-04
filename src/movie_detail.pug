@@ -1,0 +1,85 @@
+extends ./layout/_base.pug
+
+block title
+	| Movion
+
+block main
+	img.backdrop(src='https://picsum.photos/seed/gotham-backdrop/900/600' alt='' width='900' height='600')
+
+	section.top
+		figure.poster
+			img.poster__img(src='https://picsum.photos/seed/the-dark-knight-poster/360/540' alt='The Dark Knight' width='360' height='540')
+			figcaption.poster__title The Dark#[br]Knight
+
+		.top__stack
+			article.panel.panel--synopsis
+				blockquote.quote “Welcome to a world without rules.”
+				ul.chips
+					each genre in genres
+						li.chips__item= genre
+				p Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos unleashed by a rising criminal mastermind known to the terrified citizens of Gotham as the Joker.
+
+			article.panel.panel--cast
+				h2.visually-hidden Cast
+				ul.cast
+					each p in cast
+						+person(p[0], p[1])
+				a.cast__next(href='#' aria-label='Ver todo el reparto')
+					+icon('chevron')
+
+	section.facts
+		article.panel.panel--crew
+			p.crew__item
+				span.crew__label Director:
+				a.crew__value(href='#') Christopher Nolan
+			p.crew__item
+				span.crew__label Prequel
+				a.crew__value(href='#') Batman begins
+
+		article.panel.panel--ratings
+			p.ratings__date
+				| Release date:
+				br
+				| July 18, 2008
+				br
+				| (Canada)
+			ul.ratings
+				each r in ratings
+					li.ratings__item
+						span.ratings__dot(class=`ratings__dot--${r[0]}`)
+						span.ratings__name= r[1]
+						span.ratings__score= r[2]
+
+	section.trailer
+		h2.visually-hidden Trailer
+		button.trailer__poster(type='button' data-video='EXeTwQWrcwY' aria-label='Reproducir tráiler')
+			img.trailer__img(src='https://picsum.photos/seed/joker-trailer/1200/675' alt='' width='1200' height='675' loading='lazy')
+			span.trailer__label XHD#[br]TRAILER
+			span.trailer__play(aria-hidden='true')
+
+	section.watch
+		.watch__intro
+			h2.watch__title Where To Watch:
+			p.watch__hint Click on the logo#[br]to redirect
+		ul.watch__logos
+			li
+				a.logo.logo--netflix(href='#' aria-label='Netflix') N
+			li
+				a.logo.logo--prime(href='#' aria-label='Prime Video') prime
+			li
+				a.logo.logo--hd(href='#' aria-label='HD Today') HD#[small TODAY]
+			li
+				a.logo.logo--tubi(href='#' aria-label='Tubi') tubi
+
+	script.
+		document.querySelectorAll('[data-video]').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				var frame = document.createElement('iframe');
+				frame.className = 'trailer__frame';
+				frame.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.video + '?autoplay=1';
+				frame.title = 'Trailer';
+				frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+				frame.allowFullscreen = true;
+				btn.replaceWith(frame);
+			});
+		});
