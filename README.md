@@ -7,7 +7,10 @@ Mejoras:
 - Espaciados
 - Tipografia
 - Contraste
-- Mejora de la pagina pro user
-- Mejora de la pagina buscados
-- Mejora de la pagina categorias
-- 
+- Mejorar la pagina pro user
+- Mejorar la pagina buscados
+- Mejorar la pagina categorias
+- Agregar pagina de recuperacion de contraseña
+- Unificar colores
+- Unificar logos
+- Agrandar tipografia de formularios
