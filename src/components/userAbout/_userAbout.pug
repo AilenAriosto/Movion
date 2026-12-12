@@ -1,0 +1,20 @@
+//- user-about — bio corta (opcional) y géneros favoritos del usuario
+//- +userAbout({ bio: 'Thrillers on Friday nights, sci-fi on weekends. Always taking recommendations.',
+//-              genres: ['Thriller', 'Sci-Fi', 'Action'] })
+//- Sin bio muestra un aviso para agregarla (editHref); sin géneros no muestra ese bloque.
+mixin userAbout(a = {})
+  - const d = Object.assign({ title: 'About', bio: '', genresLabel: 'Favorite genres', genres: [], editHref: '#' }, a)
+  article.userAbout
+    h2.userAbout__title= d.title
+    if d.bio
+      p.userAbout__bio= d.bio
+    else
+      p.userAbout__empty
+        | You haven't added a bio yet. 
+        a(href=d.editHref) Add one
+    if d.genres.length
+      .userAbout__genres
+        h3.userAbout__label= d.genresLabel
+        ul.userAbout__chips
+          each genre in d.genres
+            li.userAbout__chip= genre

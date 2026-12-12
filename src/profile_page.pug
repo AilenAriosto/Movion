@@ -4,31 +4,18 @@ block title
 	| Movion
 
 block main
-	img.backdrop(src='https://picsum.photos/seed/city-night-backdrop/1200/600' alt='' width='1200' height='600')
+	.profilePage
+		img.backgroundPage(src='https://picsum.photos/seed/city-night-backdrop/1200/600' alt='' width='1200' height='600')
+		.profilePage__hero
+			+poster({ title: 'Tony Miller', alt: 'Tony Miller', subtitle: 'Pro member', src: 'https://picsum.photos/seed/tony-miller/588/910' })
 
-	section.profile
-		figure.identity
-			img.identity__photo(src='https://picsum.photos/seed/tony-miller-portrait/440/660' alt='Tony Miller' width='440' height='660')
-			figcaption
-				h1.identity__name Tony Miller
-				p.identity__role Pro user
+			.profilePage__main
+				+userAbout({ bio: 'Thrillers on Friday nights, sci-fi on weekends. Always taking recommendations.', genres: ['Thriller', 'Sci-Fi', 'Action', 'Crime'] })
 
-		.profile__details
-			article.panel.panel--about
-				h2.panel__title About / Preference
-				p He's the kind of guy who lives for adrenaline — the edge-of-your-seat moments when the hero defies impossible odds. Late at night, you'll find him on the couch, eyes locked on the screen, the glow of explosions and chase scenes reflecting in his focused stare. He doesn't just watch action and thriller movies — he feels them. Every car chase, every gunfight, every twist in the plot pulls him deeper into the story. He loves characters who outthink danger, who move with purpose and intensity. To him, a good film isn't just entertainment — it's a rush, a mental game, a reminder that courage, wit, and instinct still matter in a world full of chaos.
+				.profilePage__stats
+					+userStat({ label: 'Member since', value: 'Mar 2021' })
+					+userStat({ label: 'Watched this month', value: '18 h 40 min', hint: '11 titles' })
+					+userGems({ earned: 4820, spent: 3600 })
 
-			dl.stats
-				div.panel.stat
-					dt Joined:
-					dd 2013, Mar 23
-				div.panel.stat
-					dt Watch Time:
-					dd 7.4 hours
-				div.panel.stat-pair
-					div.stat-pair__item
-						dt Earned Gems
-						dd 7 Million
-					div.stat-pair__item
-						dt Spent
-						dd 12 Million
+	+row('Top movies', topMovies, false)
+	+row('Movies and tv shows', moviesTv, true)
