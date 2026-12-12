@@ -17,15 +17,15 @@ html(lang="es")
 				img(alt='Movion' src='./assets/images/logos/logo.svg')
 
 			nav.header__nav.header__nav--desktop(aria-label='Principal')
-				a.header__btn.header__btn--signup(href='#') Sign up
-				a.header__btn.header__btn--login(href='#') Log in
+				a.header__btn.header__btn--signup(href='signup.html') Sign up
+				a.header__btn.header__btn--login(href='login.html') Log in
 
 			button.hamburger(type='button' aria-expanded='false' aria-controls='mobile-menu' aria-label='Menu')
 				img(alt='' src='./assets/images/icons/burguer.svg')
 
 			nav#mobile-menu.mobile-menu(aria-label='Menú móvil')
-				a.header__btn.header__btn--signup(href='#') Sign up
-				a.header__btn.header__btn--login(href='#') Log in
+				a.header__btn.header__btn--signup(href='signup.html') Sign up
+				a.header__btn.header__btn--login(href='login.html') Log in
 		main
 			section.hero(aria-label="Hero - Gravity")
 				h1(class="hero__headline")
@@ -57,7 +57,7 @@ html(lang="es")
 				h2(class="preview__text") Your movie journey, simplified.
 				img(alt="" src="./assets/images/backgrounds/banner.png" class="preview__image")
 			section.posters(aria-label="Featured movies")
-				.fan-container
+				.fan-container 
 					.pivot
 						.poster
 							img(alt="Movie 1" src="./assets/images/movies/movie1.jpg")
@@ -99,11 +99,11 @@ html(lang="es")
 					div(class="stats__item")
 						p(class="stats__value") 358K
 						p(class="stats__label") New Users
-			footer.footer
-				a(class="footer__logo" href="#")
-					img(alt="Logo" src="./assets/images/logos/logo.svg")
-				p(class="footer__copy") All right reserved
-				nav(aria-label="Legal" class="footer__links")
-					a(href="#") Terms of Use
-					a(href="#") Privacy Policy
+		footer.footer
+			a(class="footer__logo" href="#")
+				img(alt="Logo" src="./assets/images/logos/logo.svg")
+			p(class="footer__copy") All right reserved
+			nav(aria-label="Legal" class="footer__links")
+				a(href="#") Terms of Use
+				a(href="#") Privacy Policy
 		script(src="./assets/scripts/main.js")

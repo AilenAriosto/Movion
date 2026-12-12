@@ -1,0 +1,10 @@
+//- movie-credits — pares etiqueta / valor (director, precuela, ...)
+//- +movieCredits([{ label: 'Director:', value: 'Christopher Nolan', href?: '#' }, ...])
+mixin movieCredits(items = {})
+  article.movieCredits
+    dl.movieCredits__list
+      each item in items
+        .movieCredits__item
+          dt.movieCredits__label= item.label
+          dd.movieCredits__value
+            a(href=item.href || '#')= item.value

@@ -1,0 +1,34 @@
+@use '../../assets/scss/_tokens' as tokens;
+
+.movieRatings {
+  container: ratings / inline-size;
+  @include tokens.glass;
+  border-radius: 1.75rem;
+
+  &__inner {
+    gap: 1rem 1.75rem;
+    padding: 1.1rem 1.5rem;
+  }
+
+  &__list { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+
+  &__item {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .75rem;
+    font-size: .875rem;
+  }
+
+  &__logo {
+    width: 2.25rem;
+    height: 1.5rem;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  &__name { overflow-wrap: anywhere; }
+  &__score { color: tokens.$mi-muted; white-space: nowrap; }
+}
+
+

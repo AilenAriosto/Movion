@@ -1,0 +1,6 @@
+mixin movieTrailer(t = {})
+  section.movieTrailer
+    h2.visually-hidden Trailer
+    button.movieTrailer__poster(type='button' data-video=t.videoId aria-label='Reproducir tráiler')
+      img.movieTrailer__img(src=t.poster alt='' width='1200' height='675' loading='lazy')
+      span.movieTrailer__play(aria-hidden='true')

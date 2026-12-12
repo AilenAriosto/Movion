@@ -1,0 +1,11 @@
+//- +movieRatings({ date: 'July 18, 2008', iso: '2008-07-18', country: 'Canada',
+//-                 ratings: [{ logo: './assets/images/logos/imdb.svg', name: 'IMDb', score: '9.1/10' }] })
+mixin movieRatings(r = {})
+  article.movieRatings
+    .movieRatings__inner
+      ul.movieRatings__list
+        each item in r.ratings
+          li.movieRatings__item
+            img.movieRatings__logo(src=item.logo alt='' width='36' height='24')
+            span.movieRatings__name= item.name
+            span.movieRatings__score= item.score

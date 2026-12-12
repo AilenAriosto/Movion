@@ -34,3 +34,13 @@ a:focus-visible, label:focus-visible {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+// ---------- Tablet ----------
+@include tokens.down(tokens.$bp-tablet) {
+  .main { margin-left: 0; }
+}
+
+// ---------- Mobile ----------
+@include tokens.down(tokens.$mi-bp-mobile) {
+  .main { margin-left: 0; }
+}

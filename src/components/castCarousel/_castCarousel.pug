@@ -1,0 +1,13 @@
+mixin castCarousel(c = {})
+  section.castCarousel(aria-label=c.label || 'Cast')
+    ul.castCarousel__track
+      each member in (c.members || [])
+        li.castMember
+          a.castMember__link(href=member.href || '#')
+            img.castMember__avatar(src=member.photo alt='' width='100' height='100' loading='lazy')
+            span.castMember__text
+              span.castMember__name= member.name
+              span.castMember__role= member.role
+    button.castCarousel__next(type='button' aria-label='Show more cast')
+      svg(viewBox='0 0 24 24' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round')
+        path(d='M9 5l7 7-7 7')

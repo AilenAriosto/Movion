@@ -53,7 +53,7 @@
 
 .burger { display: none; }
 
-@include tokens.down(tokens.$bp-mobile) {
+@include tokens.down(tokens.$mi-bp-mobile) {
   .burger {
     position: fixed;
     top: 16px;

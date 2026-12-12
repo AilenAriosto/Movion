@@ -1,0 +1,19 @@
+//- +actorInfo({ title?: 'Info', rows: [
+//-   { label: 'Born:', items: [{ text: 'May 5, 1983 (age 42 years)' }, { text: 'Saint Helier, Jersey', href: '#' }] },
+//-   { label: 'Parents:', items: [{ text: 'Marianne Cavill', href: '#' }, { text: 'Colin Cavill', href: '#' }] }
+//- ] })
+mixin actorInfo(i)
+  article.actorInfo
+    h2.actorInfo__title= i.title || 'Info'
+    dl.actorInfo__list
+      each row in i.rows
+        .actorInfo__row
+          dt.actorInfo__label= row.label
+          dd.actorInfo__value
+            each item, n in row.items
+              if n
+                | , 
+              if item.href
+                a(href=item.href)= item.text
+              else
+                = item.text

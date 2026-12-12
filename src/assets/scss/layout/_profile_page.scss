@@ -1,5 +1,4 @@
 @use '../_tokens.scss' as tokens;
-@use '../_typography.scss' as *;
 
 // ---------- Layout ----------
 .page {
@@ -27,7 +26,6 @@
   grid-template-columns: 240px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
-  max-width: 1000px;
   margin-inline: auto;
 }
 
@@ -119,7 +117,7 @@
 }
 
 // ---------- Mobile ----------
-@include tokens.down(tokens.$bp-mobile) {
+@include tokens.down(tokens.$mi-bp-mobile) {
   .page { padding: 48px 16px 40px; }
   .backdrop { height: 360px; }
 
