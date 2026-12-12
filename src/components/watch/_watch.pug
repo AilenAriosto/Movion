@@ -1,0 +1,12 @@
+//- +watch({ providers: [{ name: 'Netflix', href: '#', logo: './assets/images/logos/logo-netflix.png' }] })
+mixin watch(w = {})
+  section.watch
+    .watch__inner 
+      .watch__intro
+        h2.watch__title Where To Watch:
+        p.watch__hint Click on the logo to redirect
+      ul.watch__logos
+        each provider in w.providers
+          li
+            a.watch__link(href=provider.href || '#' aria-label=provider.name)
+              img.watch__logo(src=provider.logo alt='')

@@ -1,0 +1,57 @@
+@use '../../assets/scss/_tokens.scss' as tokens;
+
+.watch { 
+  container: watch / inline-size;
+  @include tokens.glass;
+  border-radius: 1.75rem;
+  background-color: rgba(46, 103, 125, .2);
+
+  &__inner {
+    display: grid;
+    gap: 2rem; 
+    padding: 1.25rem;
+    text-align: center;
+  }
+
+  &__title { margin: 0; font-size: 1rem; font-weight: 400; }
+
+  &__hint {
+    margin: .15rem 0 0;
+    font-size: .65rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: tokens.$mi-muted;
+  }
+
+  &__logos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 1rem;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link { display: block; transition: transform .2s, filter .2s; }
+  &__link:hover { transform: scale(1.06); filter: brightness(1.2); }
+
+  &__logo {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 3rem;
+    object-fit: contain;
+  }
+}
+
+@container watch (min-width: 640px) {
+
+  .watch__logos {
+    display: flex;
+    justify-content: space-around;
+    gap: 2rem;
+  }
+
+  .watch__logo { height: clamp(2rem, 5cqi, 3.25rem); }
+}

@@ -3,8 +3,7 @@
 //440 smarthpone
 
 @use '_typography.scss' as *;
-
-
+@use '_tokens.scss' as tokens;
 
 // ---- VARIABLES ----
 $color-bg: #000000;
@@ -21,7 +20,6 @@ $color-fb: #1877f2;
 $color-play-btn: #e50914;
 $color-nav-bg: rgba(0, 0, 0, 0.85);
 
-$bp-mobile: 430px;
 $bp-tablet: 1024px;
 $bp-desktop: 1440px;
 
@@ -659,7 +657,6 @@ a {
 // Importar AL FINAL de main.scss (después de todos los demás parciales),
 // porque pisa reglas de igual especificidad.
 
-$bp-mobile: 767px;
 $bp-tablet: 1024px;
 $bp-laptop: 1199px;
 
@@ -725,7 +722,7 @@ $bp-laptop: 1199px;
 
   &.is-open { opacity: 1; visibility: visible; }
 
-  @media (min-width: #{$bp-mobile + 1}) { display: none; }
+  @media (min-width: #{tokens.$mi-bp-mobile + 1}) { display: none; }
 }
 
 body.menu-open { overflow: hidden; }
@@ -733,7 +730,7 @@ body.menu-open { overflow: hidden; }
 // ---------------------------------------------------------------
 // Mobile (≤ 767)
 // ---------------------------------------------------------------
-@include down($bp-mobile) {
+@include tokens.down(tokens.$mi-bp-mobile) {
   :root {
     // Los títulos usaban 36px fijos con una fuente muy ancha (Azonix):
     // "EXPLORE CINEMA." no entra en una línea en 375px.

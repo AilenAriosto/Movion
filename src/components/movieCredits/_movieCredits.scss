@@ -1,0 +1,47 @@
+@use '../../assets/scss/_tokens' as tokens;
+ 
+.movieCredits {
+  container: credits / inline-size;
+  @include tokens.glass;
+  border-radius: 1.75rem;
+
+  &__list {
+    display: grid;
+    margin: 0;
+    padding: .75rem 1.5rem;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    min-width: 0;
+    padding: .75rem 0;
+
+    & + & { border-top: 1px solid rgba(255, 255, 255, .35); }
+  }
+
+  &__label { margin: 0; font-size: 1.1rem; }
+
+  &__value {
+    margin: 0;
+    color: tokens.$mi-muted;
+    overflow-wrap: anywhere;
+    a:hover { color: tokens.$mi-accent; }
+  }
+}
+
+@container credits (min-width: 300px) {
+  .movieCredits__list {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    padding: 1rem 0;
+  }
+
+  .movieCredits__item {
+    padding: .25rem 1.5rem;
+
+    & + & { border-top: 0; border-left: 1px solid rgba(255, 255, 255, .5); }
+    &:last-child:not(:first-child) { align-items: flex-end; text-align: right; }
+  }
+}

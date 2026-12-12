@@ -15,7 +15,7 @@
   &__links a:hover { color: tokens.$red; }
 }
 
-@include tokens.down(tokens.$bp-mobile) {
+@include tokens.down(tokens.$mi-bp-mobile) {
   .footer {
     margin-top: 40px;
     padding: 20px 16px 28px;

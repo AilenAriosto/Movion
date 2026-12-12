@@ -67,7 +67,7 @@ mixin loginForm(opts)
       { name: 'username', label: 'Username', autocomplete: 'username', errors: { required: 'Enter your username.' } },
       { name: 'password', label: 'Password', type: 'password', autocomplete: 'current-password', errors: { required: 'Enter your password.' } }
     ]
-  })&attributes(attributes)
+  })&attributes(attributes) 
 
 mixin signupForm(opts)
   - const o = Object.assign({ id: 'signup', action: '#', switchHref: '#' }, opts)

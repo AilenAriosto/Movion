@@ -1,0 +1,90 @@
+@use '../../assets/scss/_tokens' as tokens;
+
+.castCarousel {
+  container: cast / inline-size;
+  position: relative;
+  overflow: hidden; // la fila llega hasta el borde redondeado
+  @include tokens.glass;
+  border-radius: 1.75rem;
+
+  &__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 40cqi;
+    gap: 4cqi;
+    align-items: center;
+    margin: 0;
+    padding: 1rem;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  &__next {
+    display: none;
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    padding: 0;
+    color: tokens.$mi-text;
+    background: none;
+    border: 0;
+    translate: 0 -50%;
+    cursor: pointer;
+    transition: color .2s;
+
+    svg { width: 1.75rem; height: 1.75rem; transition: transform .25s; }
+    &:hover { color: tokens.$mi-accent; }
+    &:focus-visible { outline: 2px solid tokens.$mi-accent; outline-offset: 2px; }
+
+    &[data-end='true'] svg { transform: rotate(180deg); }
+  }
+}
+
+.castMember {
+  scroll-snap-align: start;
+
+  &__link { display: flex; align-items: center; gap: .75rem; }
+
+  &__avatar {
+    flex: none;
+    width: var(--avatar, 48px);
+    height: var(--avatar, 48px);
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    min-width: 0;
+    font-size: .75rem;
+    line-height: 1.25;
+  }
+
+  &__name { font-weight: 400; }
+  &__role { color: tokens.$mi-muted; }
+}
+
+@container cast (min-width: #{tokens.$mi-cast-switch}) {
+  .castCarousel__track {
+    grid-auto-columns: calc((100% - 2rem * 2) / 3);
+    gap: 2rem;
+    padding: 1.25rem 4.5rem 1.25rem 3rem;
+    scroll-padding-inline: 3rem 4.5rem;
+  }
+
+  .castCarousel__next { display: grid; right: 1.25rem; }
+
+  .castMember__avatar { --avatar: clamp(64px, 11cqi, 100px); }
+  .castMember__link { gap: 1rem; }
+  .castMember__text { font-size: clamp(.85rem, 1.9cqi, 1.1rem); }
+}

@@ -27,7 +27,7 @@
   }
 }
 
-@include tokens.down(tokens.$bp-mobile) {
+@include tokens.down(tokens.$mi-bp-mobile) {
   .card,
   .card:nth-child(n+4) {
     display: block; // anula el ocultado de tablet

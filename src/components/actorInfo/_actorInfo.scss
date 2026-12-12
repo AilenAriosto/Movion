@@ -1,0 +1,31 @@
+@use '../../assets/scss/_tokens.scss' as tokens;
+
+.actorInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  @include tokens.glass;
+  border-radius: 1.75rem;
+
+  &__title { margin: 0; font-size: 1.25rem; font-weight: 400; }
+
+  &__list { display: grid; gap: .9rem; margin: 0; }
+
+  &__row {
+    margin: 0;
+    font-size: .875rem;
+    line-height: 1.5;
+    color: tokens.$mi-muted;
+  }
+
+  &__label { display: inline; margin-right: .35em; }
+  &__value { display: inline; margin: 0; overflow-wrap: anywhere; }
+
+  &__value a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color .2s;
+    &:hover { color: tokens.$mi-accent; }
+  }
+}

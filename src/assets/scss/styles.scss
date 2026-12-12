@@ -2,13 +2,22 @@
 @use '_typography.scss' as *;
 
 // ---------- Base ----------
-@use '_base.scss' as *;
+@use '_base.scss' as *; 
 
 // ---------- Components ----------
-@use '../../components/sidebar/_sidebar' as *;
+@use '../../components/sidebar/_sidebar' as *; 
 @use '../../components/footer/_footer' as *;
 
 @use '../../components/card/_card' as *;
+@use '../../components/infoPanel/_infopanel' as *;
+@use '../../components/castCarousel/_castCarousel' as *;  
+@use '../../components/movieCredits/_movieCredits' as *;
+@use '../../components/movieRatings/_movieRatings' as *;
+@use '../../components/movieTrailer/_movieTrailer' as *;
+@use '../../components/watch/_watch' as *;
+@use '../../components/poster/_poster' as *;
+@use '../../components/partner/_partner' as *;
+@use '../../components/actorInfo/_actorInfo' as *;
 
 
 // ---------- Layout ----------
@@ -193,6 +202,8 @@
 
 // ---------- Tablet ----------
 @include tokens.down(tokens.$bp-tablet) {
+  
+
   .row {
     padding: 0 0 0 28px;
     &__list { grid-template-columns: repeat(3, 1fr); }
@@ -201,8 +212,8 @@
 }
 
 // ---------- Mobile ----------
-@include tokens.down(tokens.$bp-mobile) {
-  .main { margin-left: 0;padding-top: 64px; }
+@include tokens.down(tokens.$mi-bp-mobile) {
+  .main { margin-left: 0;padding-top: 70px; }
   .backdrop { height: 360px; width: 100%; opacity: .2; }
 
   .hero {
@@ -252,4 +263,20 @@
 }
 
 
+.mi-panel{
+  @include tokens.mi-glass;
+}
+
+.backgroundPage{
+    position: absolute;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    opacity: 0.32;
+    pointer-events: none;
+    mask-image: linear-gradient(to left, #000 20%, transparent 100%), linear-gradient(to bottom, #000 40%, transparent 100%);
+    mask-composite: intersect;
+    -webkit-mask-composite: source-in;
+}
 

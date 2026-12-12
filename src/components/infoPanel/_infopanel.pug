@@ -1,0 +1,14 @@
+//- +infoPanel({ title: '...', genres: ['Drama', 'Action'], text: '...' })
+//- Para ocultar un bloque pasalo vacío: { title: '', genres: [] }
+//- `text` puede ser un string o una lista de párrafos: text: ['Primero.', 'Segundo.']
+mixin infoPanel(s = {})
+  - const d = Object.assign({ title: 'Welcome to a world without rules.', genres: ['Drama', 'Action', 'Crime', 'Thriller'], text: 'Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos unleashed by a rising criminal mastermind known to the terrified citizens of Gotham as the Joker.' }, s)
+  article.infoPanel
+    if d.title
+      h2.infoPanel__title= d.title
+    if d.genres && d.genres.length
+      ul.infoPanel__genres
+        each genre in d.genres
+          li.infoPanel__genre= genre
+    each paragraph in [].concat(d.text)
+      p.infoPanel__text= paragraph

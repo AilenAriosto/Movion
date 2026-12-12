@@ -1,30 +1,13 @@
 @use '../../../components/forms/_auth-form';
-
-// ---------- Tokens (mismos colores y fuentes que la landing) ----------
-$bg: #000;
-$text: #fff;
-$teal: #05909A;
-$error: #ff6b6b;
-$font-display: 'Azonix', 'Orbitron', sans-serif; // Orbitron queda de respaldo
-$font-body: 'Urbanist', system-ui, sans-serif;
-
-$bp-mobile: 767px;
-
-@mixin down($bp) { @media (max-width: #{$bp}) { @content; } }
-
-@font-face {
-  font-family: 'Azonix';
-  src: url('../assets/fonts/azonix/Azonix.otf') format('opentype');
-  font-display: swap;
-}
+@use '../../scss/_tokens' as tokens;
 
 // ---------- Base ----------
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  background: $bg;
-  color: $text;
-  font-family: $font-body;
+  background: tokens.$bg;
+  color: tokens.$text;
+  font-family: tokens.$font;
   font-weight: 300;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -53,7 +36,7 @@ a { color: inherit; text-decoration: none; }
     text-align: center;
     text-transform: uppercase;
     text-wrap: balance;
-    font-family: $font-display;
+    font-family: tokens.$font-display;
     font-size: clamp(1.5rem, 1rem + 2.2vw, 3rem);
     font-weight: 400;
     letter-spacing: .08em;
@@ -70,12 +53,6 @@ a { color: inherit; text-decoration: none; }
 }
 
 // ---------- Pósters (desktop / tablet) ----------
-// Escalera de alturas: login.js le pone a cada póster --d (distancia al destacado).
-//   d = 0  → destacado (scale 1.18)
-//   d = 1  → altura normal
-//   d ≥ 2  → cada lugar más lejos pierde --k-step de altura (solo alto, el ancho no cambia)
-// Al correrse la fila, --d cambia y la altura se anima: los pósters crecen de a poco
-// a medida que se acercan al centro.
 .showcase {
   --poster-w: clamp(165px, 12.5vw, 190px);
   --poster-h: calc(var(--poster-w) * 16 / 9);
@@ -151,7 +128,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 // ---------- Mobile ----------
-@include down($bp-mobile) {
+@include tokens.down(tokens.$mi-bp-mobile) {
   .login {
     padding: clamp(3rem, 11vh, 5rem) 0 2rem;
 

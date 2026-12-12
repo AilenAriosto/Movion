@@ -14,3 +14,11 @@ Mejoras:
 - Unificar colores
 - Unificar logos
 - Agrandar tipografia de formularios
+- Agregar pagina de terminos y condiciones 
+- Agregar pagina de politica de privacidad
+- Agregar pantallas de confirmacion de registro
+- Agregar mensaje de "No se pudo loguear"
+- Agregar olvido de contraseña
+- Placeholders en formulario
+- Agregar pagina (listado) segun categoria
+
