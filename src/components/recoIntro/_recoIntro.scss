@@ -1,0 +1,64 @@
+@use '../../assets/scss/_tokens.scss' as tokens;
+
+
+.recoIntro {
+  container: intro / inline-size;
+  @include tokens.glass;
+  border-radius: 1.75rem;
+  background-color:rgba(151, 126,120,0.2);
+  
+
+  &__inner {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    text-align: center;
+  }
+  
+  &__image {
+    width: 100%;
+    aspect-ratio: 3 / 3;
+    border-radius: 1.5rem;
+    /* height: 100%; */
+    object-fit: cover;
+  }
+
+  &__lead { margin: 0; font-size: clamp(1rem, .9rem + .5vw, 1.25rem); }
+
+  &__factors {
+    display: grid;
+    gap: .35rem;
+    margin: .75rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: tokens.$mi-muted;
+
+    li::before { content: '–'; margin-right: .6em; }
+  }
+
+  &__cta {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding: .4rem 1.25rem;
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: 999px;
+    transition: border-color .2s, color .2s;
+
+    &:hover { color: tokens.$mi-accent; border-color: tokens.$mi-accent; }
+    &:focus-visible { outline: 2px solid tokens.$mi-accent; outline-offset: 3px; }
+  }
+}
+
+@container intro (min-width: 480px) {
+  .recoIntro__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: stretch;
+    align-items: center;
+    gap: clamp(1.25rem, 5cqi, 3rem);
+    padding: clamp(1rem, 3cqi, 1.75rem);
+    text-align: left;
+  }
+
+  .recoIntro__image { width: 100%; }
+}

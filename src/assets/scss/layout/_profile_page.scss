@@ -1,3 +1,5 @@
+@use '../_tokens.scss' as tokens;
+
 .profilePage {
   container: page / inline-size;
   padding: clamp(2rem, 5vw, 4.5rem) clamp(1rem, 4vw, 60px) 3rem;

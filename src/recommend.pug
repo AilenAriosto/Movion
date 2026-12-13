@@ -1,0 +1,20 @@
+extends ./layout/_base.pug
+
+block title
+	| Actor | Movion 
+
+block main 
+	.recommend
+		img.backgroundPage(src='./assets/images/backgrounds/recommend.png' alt='' width='1600' height='700')
+	
+		h1.recommend__title Don't know what to watch?
+
+		.recommend__content
+			+recoIntro()
+			+recoPreferences({ action: '#' })
+			+recoResults()
+
+
+	+row('Top movies', topMovies, false)
+	+row('Movies and tv shows', moviesTv, true)
+

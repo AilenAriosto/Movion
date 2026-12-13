@@ -6,7 +6,7 @@
 
 // ---------- Components ----------
 @use '../../components/sidebar/_sidebar' as *; 
-@use '../../components/footer/_footer' as *;
+@use '../../components/footer/_footer' as *;   
 
 @use '../../components/card/_card' as *;
 @use '../../components/infoPanel/_infopanel' as *;
@@ -22,12 +22,18 @@
 @use '../../components/userGems/_userGems' as *;
 @use '../../components/userStat/_userStat' as *;
 
+@use '../../components/recoIntro/_recoIntro' as *;
+@use '../../components/recoPreferences/_recoPreferences' as *;
+@use '../../components/recoResults/_recoResults' as *;
+
+
 
 // ---------- Layout ----------
 @use './layout/_actor' as *;
 @use './layout/_movie_detail' as *;
 @use './layout/_profile_page' as *;
 @use './layout/_login' as *;
+@use './layout/_recommend' as *;
 
 
 // ---------- Layout principal ----------
