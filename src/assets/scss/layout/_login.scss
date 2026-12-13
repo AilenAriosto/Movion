@@ -1,5 +1,5 @@
 @use '../../../components/forms/_auth-form';
-@use '../../scss/_tokens' as tokens;
+@use '../_tokens.scss' as tokens;
 
 // ---------- Base ----------
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }

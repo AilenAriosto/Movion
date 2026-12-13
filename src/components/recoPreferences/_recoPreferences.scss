@@ -1,0 +1,70 @@
+@use '../../assets/scss/_tokens.scss' as tokens;
+
+// Card angosta: preguntas apiladas. Card ancha (≥ 560px): una al lado de la otra.
+.recoPreferences {
+  container: prefs / inline-size;
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  @include tokens.glass;
+  border-radius: 1.75rem;
+
+  &__title { margin: 0; font-size: 1.25rem; font-weight: 400; }
+
+  &__groups { display: grid; gap: 1.25rem; }
+
+  &__group { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+  &__legend { margin-bottom: .6rem; padding: 0; font-size: .85rem; color: tokens.$mi-muted; }
+
+  &__options { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+  &__option { position: relative; cursor: pointer; }
+
+  // El radio real queda accesible (teclado, lector de pantalla); lo que se ve es el chip
+  &__input {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    opacity: 0;
+
+    &:checked + .recoPreferences__chip {
+      background: rgba(5, 144, 154, .35);
+      border-color: tokens.$mi-accent;
+    }
+
+    &:focus-visible + .recoPreferences__chip { outline: 2px solid tokens.$mi-accent; outline-offset: 2px; }
+  }
+
+  &__chip {
+    display: inline-block;
+    padding: .25rem 1rem;
+    font-size: .9rem;
+    border: 1px solid rgba(255, 255, 255, .4);
+    border-radius: 999px;
+    transition: background .2s, border-color .2s;
+  }
+
+  &__option:hover &__chip { border-color: rgba(255, 255, 255, .8); }
+
+  &__submit {
+    justify-self: center;
+    padding: .35rem 1.75rem;
+    font: inherit;
+    font-weight: 400;
+    color: tokens.$mi-text;
+    background: linear-gradient(180deg, #2a2a2a, #0b0b0b);
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color .2s, transform .2s;
+
+    &:hover { border-color: tokens.$mi-accent; transform: translateY(-1px); }
+    &:focus-visible { outline: 2px solid tokens.$mi-accent; outline-offset: 3px; }
+  }
+}
+
+@container prefs (min-width: 560px) {
+  .recoPreferences__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+  .recoPreferences__submit { justify-self: end; }
+}

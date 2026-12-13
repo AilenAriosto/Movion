@@ -1,0 +1,18 @@
+//- reco-results — fila de recomendaciones con % de afinidad y, opcionalmente, el motivo
+//- +recoResults({ title: 'Best fit for you', items: [{ title, poster, match: 96, meta: 'Sci-Fi · 2013', reason?: 'Because you watched ...', href? }] })
+mixin recoResults(r = {})
+  - const d = Object.assign({ id: 'reco-results', title: 'Best fit for you', items: [ { title: 'Oblivion', meta: 'Sci-Fi · 2013', match: 96, reason: 'Because you watched Edge of Tomorrow' }, { title: 'Tornado', meta: 'Action · 2023', match: 91 }, { title: 'The Lucky One', meta: 'Romance · 2012', match: 88, reason: 'Based on your watchlist' }, { title: 'Knock Knock', meta: 'Thriller · 2015', match: 85 }, { title: 'No Time to Die', meta: 'Spy · 2021', match: 82 } ] }, r)
+  section.recoResults(aria-labelledby=`${d.id}-title`)
+    h2.recoResults__title(id=`${d.id}-title`)= d.title
+    ul.recoResults__list
+      each item in d.items
+        - const slug = item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+        li.reco-card
+          a.reco-card__link(href=item.href || '#')
+            img.reco-card__poster(src=item.poster || `https://picsum.photos/seed/${slug}/300/450` alt='' width='300' height='450' loading='lazy' draggable='false')
+            span.reco-card__match #{item.match}% match
+            span.reco-card__title= item.title
+            if item.meta
+              span.reco-card__meta= item.meta
+            if item.reason
+              span.reco-card__reason= item.reason
