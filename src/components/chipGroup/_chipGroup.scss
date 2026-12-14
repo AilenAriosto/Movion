@@ -1,0 +1,54 @@
+@use '../../assets/scss/_tokens.scss' as tokens;
+
+.chipGroup {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  &__legend { margin-bottom: .5rem; padding: 0; font-size: .8rem; color: tokens.$mi-muted; }
+
+  &__box { container: chips / inline-size; }
+
+  &__options {
+    display: flex;
+    gap: .5rem;
+    padding: .15rem; // espacio para el contorno de foco dentro del scroll
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  &__option { position: relative; flex: none; cursor: pointer; }
+
+  // El radio real queda accesible (teclado, lector de pantalla); lo que se ve es el chip
+  &__input {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    opacity: 0;
+
+    &:checked + .chipGroup__chip {
+      background: rgba(5, 144, 154, .35);
+      border-color: tokens.$mi-accent;
+    }
+
+    &:focus-visible + .chipGroup__chip { outline: 2px solid tokens.$mi-accent; outline-offset: 2px; }
+  }
+
+  &__chip {
+    display: inline-block;
+    padding: .25rem .9rem;
+    font-size: .875rem;
+    white-space: nowrap;
+    border: 1px solid rgba(255, 255, 255, .4);
+    border-radius: 999px;
+    transition: background .2s, border-color .2s;
+  }
+
+  &__option:hover &__chip { border-color: rgba(255, 255, 255, .8); }
+}
+
+@container chips (min-width: 480px) {
+  .chipGroup__options { flex-wrap: wrap; overflow: visible; }
+}

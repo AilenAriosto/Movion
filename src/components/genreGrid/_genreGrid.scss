@@ -1,0 +1,22 @@
+.genreGrid {
+  container: genres / inline-size;
+
+  &__title { margin: 0 0 1rem; font-size: 1.25rem; font-weight: 400; }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+@container genres (max-width: 319px) {
+  .genreGrid__list { grid-template-columns: minmax(0, 1fr); }
+}
+
+@container genres (min-width: 560px) {
+  .genreGrid__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+}

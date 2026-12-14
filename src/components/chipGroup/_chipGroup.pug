@@ -1,0 +1,11 @@
+//- chipGroup — una pregunta/filtro con radios que se ven como chips. Accesible: fieldset + legend.
+//- +chipGroup({ name: 'year', legend: 'Year', value: 'any', options: [['any', 'Any'], ['2020s', '2020s']] })
+mixin chipGroup(g)
+  fieldset.chipGroup
+    legend.chipGroup__legend= g.legend
+    .chipGroup__box
+      .chipGroup__options
+        each opt in g.options
+          label.chipGroup__option
+            input.chipGroup__input(type='radio' name=g.name value=opt[0] checked=(g.value === opt[0]))
+            span.chipGroup__chip= opt[1]

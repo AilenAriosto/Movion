@@ -1,0 +1,13 @@
+//- movieCard — póster, título, año y puntaje de una película en un catálogo
+//- +movieCard({ title: 'Gladiator', year: 2000, rating: 8.5, poster?: '...', href?: './movie_detail.html' })
+mixin movieCard(m)
+  - const slug = m.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  .movieCard
+    a.movieCard__link(href=m.href || './movie_detail.html')
+      img.movieCard__poster(src=m.poster || `https://picsum.photos/seed/${slug}/300/450` alt='' width='300' height='450' loading='lazy' draggable='false')
+      span.movieCard__title= m.title
+      span.movieCard__meta
+        span= m.year
+        if m.rating
+          span(aria-hidden='true') ★ #{m.rating.toFixed(1)}
+          span.visually-hidden Rated #{m.rating.toFixed(1)} out of 10

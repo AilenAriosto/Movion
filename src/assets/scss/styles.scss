@@ -26,6 +26,17 @@
 @use '../../components/recoPreferences/_recoPreferences' as *;
 @use '../../components/recoResults/_recoResults' as *;
 
+@use '../../components/toolbar/_toolbar' as *;
+@use '../../components/chipGroup/_chipGroup' as *;
+@use '../../components/emptyState/_emptyState' as *;
+@use '../../components/genreHero/_genreHero' as *;
+@use '../../components/genreGrid/_genreGrid' as *;
+@use '../../components/genreTitle/_genreTitle' as *;
+@use '../../components/movieCard/_movieCard' as *;
+@use '../../components/movieGrid/_movieGrid' as *;
+@use '../../components/pagination/_pagination' as *;
+@use '../../components/searchBar/_searchBar' as *;
+
 
 
 // ---------- Layout ----------
@@ -34,6 +45,8 @@
 @use './layout/_profile_page' as *;
 @use './layout/_login' as *;
 @use './layout/_recommend' as *;
+@use './layout/_genre' as *;
+@use './layout/_search' as *;
 
 
 // ---------- Layout principal ----------

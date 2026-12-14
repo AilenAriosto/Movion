@@ -1,0 +1,17 @@
+//- genreHero — cabecera de un género: enlace de regreso, collage diagonal, nombre y cantidad de títulos
+//- +genreHero({ name: 'Action', count: 1248, backHref: './search.html', images?: [3 urls] })
+mixin genreHero(h = {})
+  - const d = Object.assign({ name: 'Action', count: 0, backHref: './search.html', backLabel: 'Genres' }, h)
+  - const slug = d.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  - const images = d.images || [1, 2, 3].map((n) => `https://picsum.photos/seed/${slug}-${n}/800/450`)
+  header.genreHero
+    a.genreHero__back(href=d.backHref)
+      span(aria-hidden='true') ←
+      |  #{d.backLabel}
+    .genreHero__banner
+      each src in images
+        img.genreHero__img(src=src alt='' width='800' height='450' draggable='false')
+      .genreHero__text
+        h1.genreHero__title= d.name
+        if d.count
+          p.genreHero__count #{d.count.toLocaleString('en-US')} titles

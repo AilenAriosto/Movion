@@ -1,0 +1,15 @@
+extends ./layout/_base.pug
+
+block title
+	| Actor | Movion 
+
+block main 
+	.searchPage 
+		img.backgroundPage(src='./assets/images/backgrounds/recommend.png' alt='' width='1600' height='700')
+
+		h1.visually-hidden Search
+
+		.searchPage__content
+			.searchPage__bar
+				+searchBar()
+				+genreGrid()

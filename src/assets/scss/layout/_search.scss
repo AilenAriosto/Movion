@@ -1,0 +1,15 @@
+.searchPage {
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(1rem, 4vw, 60px) 3rem;
+
+  &__content {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3.5rem);
+    width: min(100%, 46rem);
+    margin-inline: auto;
+  }
+
+  &__bar {
+    width: 100%;
+    justify-self: center;
+  }
+}

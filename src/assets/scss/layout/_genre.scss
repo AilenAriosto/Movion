@@ -1,0 +1,12 @@
+.genrePage {
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(1rem, 4vw, 60px) 3rem;
+
+  &__content {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    width: min(100%, 72rem);
+    margin-inline: auto;
+  }
+
+  &__search { width: min(100%, 32rem); }
+}
