@@ -31,7 +31,6 @@ yarn.lock
 # ========================
 # Build output
 # ========================
-dist/
 build/
 public/css/
 public/js/

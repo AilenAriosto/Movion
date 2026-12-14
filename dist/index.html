@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Movion — A New Way to Explore Cinema</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&amp;display=swap">
+    <link href="./assets/css/main.css" rel="stylesheet">
+  </head>
+  <body>
+    <header class="header"><a class="header__logo" href="#"><img alt="Movion" src="./assets/images/logos/logo.svg"></a>
+      <nav class="header__nav header__nav--desktop" aria-label="Principal"><a class="header__btn header__btn--signup" href="signup.html">Sign up</a><a class="header__btn header__btn--login" href="login.html">Log in</a></nav>
+      <button class="hamburger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><img alt="" src="./assets/images/icons/burguer.svg"></button>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil"><a class="header__btn header__btn--signup" href="signup.html">Sign up</a><a class="header__btn header__btn--login" href="login.html">Log in</a></nav>
+    </header>
+    <main>
+      <section class="hero" aria-label="Hero - Gravity">
+        <h1 class="hero__headline">A new way to<br>explore cinema.</h1>
+        <div class="hero__info">
+          <div class="release" aria-label="Release date" role="complementary"><span class="release__title">Release date:</span><span class="release__date">October 4, 2013</span><span class="release__country">(Canada)</span></div>
+          <div class="ratings" aria-label="Movie ratings" role="complementary">
+            <div class="ratings__item">
+              <div class="ratings__source"><img alt="" src="./assets/images/icons/imdb.svg"><span>IMDb</span></div><span class="ratings__score">7.7/10</span>
+            </div>
+            <div class="ratings__item">
+              <div class="ratings__source"><img alt="" src="./assets/images/icons/rotten.svg"><span>Rotten Tomatoes</span></div><span class="ratings__score">98%</span>
+            </div>
+            <div class="ratings__item">
+              <div class="ratings__source"><img alt="" src="./assets/images/icons/facebook.svg"><span>Facebook</span></div><span class="ratings__score">4/5</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="preview" aria-label="preview" aria-hidden="true">
+        <h2 class="preview__text">Your movie journey, simplified.</h2><img class="preview__image" alt="" src="./assets/images/backgrounds/banner.png">
+      </section>
+      <section class="posters" aria-label="Featured movies">
+        <div class="fan-container"> 
+          <div class="pivot">
+            <div class="poster"><img alt="Movie 1" src="./assets/images/movies/movie1.jpg"></div>
+            <div class="poster"><img alt="Movie 2" src="./assets/images/movies/movie2.jpg"></div>
+            <div class="poster"><img alt="Movie 3" src="./assets/images/movies/movie3.jpg"></div>
+            <div class="poster"><img alt="Movie 4" src="./assets/images/movies/movie4.jpg"></div>
+            <div class="poster"><img alt="Movie 5" src="./assets/images/movies/movie5.jpg"></div>
+            <div class="poster"><img alt="Movie 6" src="./assets/images/movies/movie6.jpg"></div>
+            <div class="poster"><img alt="Movie 7" src="./assets/images/movies/movie7.jpg"></div>
+            <div class="poster"><img alt="Movie 8" src="./assets/images/movies/movie8.jpg"></div>
+            <div class="poster"><img alt="Movie 9" src="./assets/images/movies/movie9.jpg"></div>
+          </div>
+        </div>
+        <h2 class="tagline">Step into a world of<br>endless stories.</h2>
+      </section>
+      <section class="stats" aria-label="Stats">
+        <h2 class="stats__text">Join now<br>Get started</h2>
+        <div class="stats__grid">
+          <div class="stats__item">
+            <p class="stats__value">2.3 M</p>
+            <p class="stats__label">Current Users</p>
+          </div>
+          <div class="stats__item">
+            <p class="stats__value">47K</p>
+            <p class="stats__label">Online users</p>
+          </div>
+          <div class="stats__item">
+            <p class="stats__value">836K</p>
+            <p class="stats__label">Pro Users</p>
+          </div>
+          <div class="stats__item">
+            <p class="stats__value">358K</p>
+            <p class="stats__label">New Users</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer"><a class="footer__logo" href="#"><img alt="Logo" src="./assets/images/logos/logo.svg"></a>
+      <p class="footer__copy">All right reserved</p>
+      <nav class="footer__links" aria-label="Legal"><a href="#">Terms of Use</a><a href="#">Privacy Policy</a></nav>
+    </footer>
+    <script src="./assets/scripts/main.js"></script>
+  </body>
+</html>

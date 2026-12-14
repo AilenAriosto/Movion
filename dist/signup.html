@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in — Movion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&amp;family=Urbanist:wght@300;400;500&amp;display=swap">
+    <link href="./assets/css/styles.css" rel="stylesheet">
+  </head>
+  <body>
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+      <clipPath id="poster-arc" clipPathUnits="objectBoundingBox">
+        <path d="M0 0.04 Q0.5 -0.04 1 0.04 L1 1 Q0.5 0.92 0 1 Z"> </path>
+      </clipPath>
+    </svg>
+    <main class="login">
+      <h1 class="login__title">Step into the future</h1>
+      <div class="login__stage">
+        <ul class="showcase" aria-hidden="true">
+          <li class="showcase__item"><img class="showcase__img" src="https://picsum.photos/seed/login-dune/300/530" alt="" width="300" height="530" loading="lazy" draggable="false"></li>
+          <li class="showcase__item"><img class="showcase__img" src="https://picsum.photos/seed/login-interstellar/300/530" alt="" width="300" height="530" loading="lazy" draggable="false"></li>
+          <li class="showcase__item"><img class="showcase__img" src="https://picsum.photos/seed/login-matrix/300/530" alt="" width="300" height="530" loading="lazy" draggable="false"></li>
+          <li class="showcase__item"><img class="showcase__img" src="https://picsum.photos/seed/login-blade-runner/300/530" alt="" width="300" height="530" loading="lazy" draggable="false"></li>
+          <li class="showcase__item"><img class="showcase__img" src="https://picsum.photos/seed/login-dark-knight/300/530" alt="" width="300" height="530" loading="lazy" draggable="false"></li>
+          <li class="showcase__item is-featured"><img class="showcase__img" src="https://picsum.photos/seed/login-avatar/300/530" alt="" width="300" height="530" loading="lazy" draggable="false"></li>
+          <li class="showcase__item"><img class="showcase__img" src="https://picsum.photos/seed/login-inception/300/530" alt="" width="300" height="530" loading="lazy" draggable="false"></li>
+          <li class="showcase__item"><img class="showcase__img" src="https://picsum.photos/seed/login-alien/300/530" alt="" width="300" height="530" loading="lazy" draggable="false"></li>
+          <li class="showcase__item"><img class="showcase__img" src="https://picsum.photos/seed/login-tenet/300/530" alt="" width="300" height="530" loading="lazy" draggable="false"></li>
+        </ul>
+        <form class="auth-form" action="/api/signup" method="post" novalidate="novalidate" data-auth-form="data-auth-form" aria-labelledby="signup-heading">
+          <h2 class="auth-form__sr" id="signup-heading">Sign up</h2><a class="auth-form__switch" href="./login.html">login</a>
+          <fieldset class="auth-form__fields">
+            <legend class="auth-form__sr">Create your account</legend>
+            <div class="auth-field-row">
+              <div class="auth-field">
+                <label class="auth-field__label" for="signup-firstName">Name</label>
+                <input class="auth-field__input" id="signup-firstName" type="text" name="firstName" autocomplete="given-name" required="required" aria-describedby="signup-firstName-error" data-error-required="Enter your name."/>
+                <p class="auth-field__error" id="signup-firstName-error" aria-live="polite"></p>
+              </div>
+              <div class="auth-field">
+                <label class="auth-field__label" for="signup-lastName">LastName</label>
+                <input class="auth-field__input" id="signup-lastName" type="text" name="lastName" autocomplete="family-name" required="required" aria-describedby="signup-lastName-error" data-error-required="Enter your last name."/>
+                <p class="auth-field__error" id="signup-lastName-error" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="auth-field">
+              <label class="auth-field__label" for="signup-email">Email</label>
+              <input class="auth-field__input" id="signup-email" type="email" name="email" autocomplete="email" required="required" aria-describedby="signup-email-error" data-error-required="Enter your email." data-error-type="Enter a valid email address."/>
+              <p class="auth-field__error" id="signup-email-error" aria-live="polite"></p>
+            </div>
+            <div class="auth-field">
+              <label class="auth-field__label" for="signup-password">Password</label>
+              <input class="auth-field__input" id="signup-password" type="password" name="password" autocomplete="new-password" required="required" minlength="8" aria-describedby="signup-password-error" data-error-required="Create a password." data-error-short="Use at least 8 characters."/>
+              <p class="auth-field__error" id="signup-password-error" aria-live="polite"></p>
+            </div>
+          </fieldset>
+          <p class="auth-form__error" id="signup-error" role="alert"></p>
+          <button class="auth-form__submit" type="submit">Sign up</button>
+        </form>
+      </div>
+    </main>
+    <script src="./assets/scripts/main.js" defer></script>
+    <script src="./assets/scripts/auth-form.js" defer></script>
+  </body>
+</html>
