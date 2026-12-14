@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log in — Movion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&amp;family=Urbanist:wght@300;400;500&amp;display=swap">
+    <link href="./assets/css/styles.css" rel="stylesheet">
+  </head>
+  <body>
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+      <clipPath id="poster-arc" clipPathUnits="objectBoundingBox">
+        <path d="M0 0.04 Q0.5 -0.04 1 0.04 L1 1 Q0.5 0.92 0 1 Z"> </path>
+      </clipPath>
+    </svg>
+    <main class="login">
+      <h1 class="login__title">Step into the future</h1>
+      <div class="login__stage">
+        <ul class="showcase" aria-hidden="true">
+          <li class="showcase__item"><img class="showcase__img" src="https://picsum.photos/seed/login-dune/300/530" alt="" width="300" height="530" loading="lazy" draggable="false"></li>
+          <li class="showcase__item"><img class="showcase__img" src="https://picsum.photos/seed/login-interstellar/300/530" alt="" width="300" height="530" loading="lazy" draggable="false"></li>
+          <li class="showcase__item"><img class="showcase__img" src="https://picsum.photos/seed/login-matrix/300/530" alt="" width="300" height="530" loading="lazy" draggable="false"></li>
+          <li class="showcase__item"><img class="showcase__img" src="https://picsum.photos/seed/login-blade-runner/300/530" alt="" width="300" height="530" loading="lazy" draggable="false"></li>
+          <li class="showcase__item"><img class="showcase__img" src="https://picsum.photos/seed/login-dark-knight/300/530" alt="" width="300" height="530" loading="lazy" draggable="false"></li>
+          <li class="showcase__item is-featured"><img class="showcase__img" src="https://picsum.photos/seed/login-avatar/300/530" alt="" width="300" height="530" loading="lazy" draggable="false"></li>
+          <li class="showcase__item"><img class="showcase__img" src="https://picsum.photos/seed/login-inception/300/530" alt="" width="300" height="530" loading="lazy" draggable="false"></li>
+          <li class="showcase__item"><img class="showcase__img" src="https://picsum.photos/seed/login-alien/300/530" alt="" width="300" height="530" loading="lazy" draggable="false"></li>
+          <li class="showcase__item"><img class="showcase__img" src="https://picsum.photos/seed/login-tenet/300/530" alt="" width="300" height="530" loading="lazy" draggable="false"></li>
+        </ul>
+        <form class="auth-form login__form" action="/api/login" method="post" novalidate="novalidate" data-auth-form="data-auth-form" aria-labelledby="login-heading">
+          <h2 class="auth-form__sr" id="login-heading">Log in</h2><a class="auth-form__switch" href="./signup.html">Create account</a>
+          <fieldset class="auth-form__fields">
+            <legend class="auth-form__sr">Account credentials</legend>
+            <div class="auth-field">
+              <label class="auth-field__label" for="login-username">Username</label>
+              <input class="auth-field__input" id="login-username" type="text" name="username" autocomplete="username" required="required" aria-describedby="login-username-error" data-error-required="Enter your username."/>
+              <p class="auth-field__error" id="login-username-error" aria-live="polite"></p>
+            </div>
+            <div class="auth-field">
+              <label class="auth-field__label" for="login-password">Password</label>
+              <input class="auth-field__input" id="login-password" type="password" name="password" autocomplete="current-password" required="required" aria-describedby="login-password-error" data-error-required="Enter your password."/>
+              <p class="auth-field__error" id="login-password-error" aria-live="polite"></p>
+            </div>
+          </fieldset>
+          <p class="auth-form__error" id="login-error" role="alert"></p>
+          <button class="auth-form__submit" type="submit">Login</button>
+        </form>
+      </div>
+    </main>
+    <script src="./assets/scripts/main.js" defer></script>
+    <script src="./assets/scripts/auth-form.js" defer></script>
+  </body>
+</html>
