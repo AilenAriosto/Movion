@@ -1,0 +1,13 @@
+//- genre-grid — "Browse by genre": lista de géneros. Depende de genre-tile.
+//- +genreGrid()                                  // los 6 géneros del diseño
+//- +genreGrid({ title: 'Browse by genre', genres: [{ name: 'Action', href: '/genre/action' }] })
+include ../genreTitle/_genreTitle
+
+mixin genreGrid(g = {})
+  - const d = Object.assign({ id: 'genres', title: 'Browse by genre', genres: ['Action', 'Horror', 'Romance', 'Anime', 'Adventure', 'Sci-Fi'].map((name) => ({ name })) }, g)
+  section.genreGrid(aria-labelledby=`${d.id}-title`)
+    h2.genreGrid__title(id=`${d.id}-title`)= d.title
+    ul.genreGrid__list
+      each genre in d.genres
+        li
+          +genreTile(genre)

@@ -1,0 +1,8 @@
+//- emptyState — cuando no hay resultados (filtros muy estrictos, búsqueda sin coincidencias)
+//- +emptyState({ title: 'No Action titles match these filters', actionHref: '/genre/action' })
+mixin emptyState(e = {})
+  - const d = Object.assign({ title: 'No titles match these filters', text: 'Try removing a filter or searching for something else.', actionLabel: 'Clear filters', actionHref: '#' }, e)
+  section.emptyState
+    h2.emptyState__title= d.title
+    p.emptyState__text= d.text
+    a.emptyState__action(href=d.actionHref)= d.actionLabel

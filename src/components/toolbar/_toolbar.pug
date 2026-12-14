@@ -1,0 +1,27 @@
+//- catalog-toolbar — ordenar y filtrar un catálogo. <form method="get">: los filtros quedan en la URL,
+//- se pueden compartir y "atrás" funciona. Sin JS. Se aplica con el botón (no al cambiar cada opción).
+//- +({ action: '/genre/action', hidden: { q: '' }, sort: 'popular', year: 'any', rating: 'any', length: 'any', clearHref: '/genre/action' })
+//- `hidden` reenvía otros parámetros (ej. la búsqueda) para no perderlos. Depende de chip-group.
+include ../chipGroup/_chipGroup
+
+mixin toolbar(t = {})
+  - const d = Object.assign({ id: 'catalog', action: '#', hidden: {}, sort: 'popular', year: 'any', rating: 'any', length: 'any', clearHref: '' }, t)
+  - const sorts = [['popular', 'Most popular'], ['newest', 'Newest'], ['rating', 'Highest rated'], ['az', 'A–Z']]
+  form.toolbar(id=d.id action=d.action method='get' aria-label='Sort and filter')
+    each value, key in d.hidden
+      input(type='hidden' name=key value=value)
+
+    .toolbar__sort
+      label.toolbar__label(for=`${d.id}-sort`) Sort by
+      select.toolbar__select(id=`${d.id}-sort` name='sort')
+        each opt in sorts
+          option(value=opt[0] selected=(d.sort === opt[0]))= opt[1]
+
+    +chipGroup({ name: 'year', legend: 'Year', value: d.year, options: [['any', 'Any'], ['2020s', '2020s'], ['2010s', '2010s'], ['2000s', '2000s'], ['older', 'Older']] })
+    +chipGroup({ name: 'rating', legend: 'Rating', value: d.rating, options: [['any', 'Any'], ['7', '7+'], ['8', '8+']] })
+    +chipGroup({ name: 'length', legend: 'Length', value: d.length, options: [['any', 'Any'], ['short', 'Under 90 min'], ['medium', '90–120 min'], ['long', 'Over 2 hours']] })
+
+    .toolbar__actions
+      button.toolbar__apply(type='submit') Apply
+      if d.clearHref
+        a.toolbar__clear(href=d.clearHref) Clear filters

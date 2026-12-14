@@ -1,0 +1,49 @@
+@use '../../assets/scss/_tokens.scss' as tokens;
+
+.genreTitle {
+  &__link {
+    position: relative;
+    display: block;
+    aspect-ratio: 8 / 5;
+    overflow: hidden;
+    background: #f4f4f4; // se ve en los huecos entre franjas: las líneas blancas del diseño
+    border-radius: 1.5rem;
+    box-shadow: 0 0 18px rgba(255, 255, 255, .1);
+    transition: transform .25s, box-shadow .25s;
+
+    &:hover { transform: translateY(-3px); box-shadow: 0 0 22px rgba(5, 144, 154, .5); }
+    &:focus-visible { outline: 2px solid tokens.$mi-accent; outline-offset: 3px; }
+  }
+
+  // Cada imagen ocupa toda la tarjeta y se recorta en una franja diagonal paralela a las otras
+  &__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    user-select: none;
+    transition: transform .4s;
+
+    &:nth-of-type(1) { clip-path: polygon(0 0, 36% 0, 28% 100%, 0 100%); }
+    &:nth-of-type(2) { clip-path: polygon(38% 0, 66% 0, 58% 100%, 30% 100%); }
+    &:nth-of-type(3) { clip-path: polygon(68% 0, 100% 0, 100% 100%, 60% 100%); }
+  }
+
+  &__link:hover &__img { transform: scale(1.05); }
+
+  // El nombre va sobre un degradado oscuro: sobre un collage cargado, el texto solo no se lee
+  &__label {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, .6), transparent);
+    font-family: tokens.$mi-font-display;
+    font-size: clamp(.85rem, .7rem + .8vw, 1.25rem);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 2px #000, 0 0 12px rgba(0, 0, 0, .9);
+  }
+}

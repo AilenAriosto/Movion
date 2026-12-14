@@ -1,0 +1,38 @@
+//- pagination — paginación numerada. Los enlaces conservan los demás parámetros (filtros, orden, búsqueda).
+//- +pagination({ page: 3, pages: 12, base: '/genre/action', params: { sort: 'newest', year: '2010s' } })
+//- Con 1 página (o ninguna) no muestra nada. La página 1 no agrega ?page=1 a la URL.
+mixin pagination(p = {})
+  - const d = Object.assign({ page: 1, pages: 1, base: '', params: {}, label: 'Pagination' }, p)
+  - const href = (n) => { const q = new URLSearchParams(); Object.entries(d.params).forEach(([k, v]) => { if (v !== '' && v != null) q.set(k, v) }); if (n > 1) q.set('page', String(n)); const s = q.toString(); return d.base + (s ? '?' + s : '') || '?' }
+  - const items = []
+  - for (let n = 1; n <= d.pages; n++) { if (d.pages <= 7 || n === 1 || n === d.pages || Math.abs(n - d.page) <= 1) items.push(n); else if (items[items.length - 1] !== '…') items.push('…') }
+  if d.pages > 1
+    nav.pagination(aria-label=d.label)
+      ul.pagination__list
+        li.pagination__edge
+          if d.page > 1
+            a.pagination__link(href=href(d.page - 1) rel='prev')
+              span(aria-hidden='true') ←
+              |  Previous
+          else
+            span.pagination__link.pagination__link--disabled(aria-disabled='true')
+              span(aria-hidden='true') ←
+              |  Previous
+        li.pagination__status Page #{d.page} of #{d.pages}
+        each n in items
+          li.pagination__num
+            if n === '…'
+              span.pagination__gap(aria-hidden='true') …
+            else if n === d.page
+              span.pagination__link.pagination__link--current(aria-current='page')= n
+            else
+              a.pagination__link(href=href(n) aria-label=`Page ${n}`)= n
+        li.pagination__edge
+          if d.page < d.pages
+            a.pagination__link(href=href(d.page + 1) rel='next')
+              | Next 
+              span(aria-hidden='true') →
+          else
+            span.pagination__link.pagination__link--disabled(aria-disabled='true')
+              | Next 
+              span(aria-hidden='true') →

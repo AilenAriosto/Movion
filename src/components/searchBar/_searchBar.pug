@@ -1,0 +1,15 @@
+//- searchBar — buscador. Es un <form role="search" method="get">: funciona sin JS.
+//- +searchBar({ action: './search.html', name: 'q', value: 'oblivion' })
+//- `hidden` reenvía otros parámetros (ej. filtros activos) para no perderlos al buscar: hidden: { sort: 'newest' }
+//- Usa la clase global .visually-hidden para la etiqueta.
+mixin searchBar(s = {})
+  - const d = Object.assign({ id: 'search', action: './search.html', name: 'q', value: '', label: 'Search movies, actors and genres', placeholder: 'Search movies, actors, genres…' }, s)
+  form.searchBar(role='search' action=d.action method='get')
+    if d.hidden
+      each value, key in d.hidden
+        input(type='hidden' name=key value=value)
+    label.visually-hidden(for=`${d.id}-input`)= d.label
+    input.searchBar__input(id=`${d.id}-input` type='search' name=d.name value=d.value placeholder=d.placeholder autocomplete='off' enterkeyhint='search')
+    button.searchBar__submit(type='submit' aria-label='Search')
+      svg(viewBox='0 0 24 24' width='20' height='20' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round')
+        path(d='m21 21l-4.486-4.494M19 10.5a8.5 8.5 0 1 1-17 0a8.5 8.5 0 0 1 17 0Z')

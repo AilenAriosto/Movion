@@ -1,0 +1,16 @@
+.movieGrid {
+  container: catalog / inline-size;
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+@container catalog (min-width: 480px) { .movieGrid__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container catalog (min-width: 720px) { .movieGrid__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.5rem; } }
+@container catalog (min-width: 960px) { .movieGrid__list { grid-template-columns: repeat(5, minmax(0, 1fr)); } }

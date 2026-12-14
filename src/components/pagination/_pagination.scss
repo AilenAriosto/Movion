@@ -1,0 +1,51 @@
+@use '../../assets/scss/_tokens.scss' as tokens;
+
+.pagination {
+  container: pag / inline-size;
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__status { margin: 0 .75rem; font-size: .875rem; color: tokens.$mi-muted; }
+  &__num { display: none; }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .25rem;
+    min-width: 2.5rem; // objetivo táctil cómodo
+    min-height: 2.5rem;
+    padding: 0 .75rem;
+    font-size: .9rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    transition: border-color .2s, color .2s, background .2s;
+
+    &:hover { border-color: rgba(255, 255, 255, .5); }
+    &:focus-visible { outline: 2px solid tokens.$mi-accent; outline-offset: 2px; }
+
+    &--current {
+      background: rgba(5, 144, 154, .35);
+      border-color: tokens.$mi-accent;
+    }
+
+    &--disabled { color: tokens.$mi-muted; opacity: .45; }
+    &--disabled:hover { border-color: transparent; }
+  }
+
+  &__gap { padding: 0 .35rem; color: tokens.$mi-muted; }
+}
+
+@container pag (min-width: 520px) {
+  .pagination__status { display: none; }
+  .pagination__num { display: block; }
+}

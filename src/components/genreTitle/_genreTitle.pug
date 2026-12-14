@@ -1,0 +1,11 @@
+//- genreTitle — tarjeta de un género: collage de 3 pósters en franjas diagonales + nombre
+//- +genreTile({ name: 'Action', href: './genre.html?genre=action', images: ['a.jpg', 'b.jpg', 'c.jpg'] })
+//- Sin `images` usa fotos de ejemplo (picsum). El nombre es el texto del enlace.
+mixin genreTile(g)
+  - const slug = g.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  - const images = g.images || [1, 2, 3].map((n) => `https://picsum.photos/seed/${slug}-${n}/400/600`)
+  .genreTitle
+    a.genreTitle__link(href=g.href || `./genre.html?genre=${slug}`)
+      each src in images
+        img.genreTitle__img(src=src alt='' width='400' height='600' loading='lazy' draggable='false')
+      span.genreTitle__label= g.name
