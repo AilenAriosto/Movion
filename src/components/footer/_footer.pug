@@ -1,7 +1,17 @@
-footer.footer
-    span.footer__logo Movion
-    span.footer__rights All right reserved
-    span.footer__links
-        a(href='#') Terms of Use
-        |  | 
-        a(href='#') Privacy Policy
+mixin footer
+    footer.footer
+        span.footer__logo Movion
+        span.footer__rights All right reserved
+        span.footer__links
+            a(href='terms.html') Terms of Use
+            |  | 
+            a(href='privacy.html') Privacy Policy
+
+mixin footerFull
+    footer.footer.footer_full
+        span.footer__logo Movion
+        span.footer__rights All right reserved
+        span.footer__links
+            a(href='terms.html') Terms of Use
+            |  | 
+            a(href='privacy.html') Privacy Policy            

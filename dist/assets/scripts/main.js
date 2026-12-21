@@ -8,17 +8,25 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 
 // ---- Hamburger / mobile menu ----
 const hamburger = document.querySelector('.hamburger');
+const closeMenu = document.querySelector('.close');
 const mobileMenu = document.getElementById('mobile-menu');
+
 
 function setMenuOpen(open) {
   hamburger.setAttribute('aria-expanded', String(open));
+  closeMenu.setAttribute('aria-expanded', String(open));
+
   mobileMenu.classList.toggle('is-open', open);
   document.body.classList.toggle('menu-open', open);
 }
 
-if (hamburger && mobileMenu) {
+if (hamburger && closeMenu && mobileMenu) {
   hamburger.addEventListener('click', () => {
-    setMenuOpen(hamburger.getAttribute('aria-expanded') !== 'true');
+    setMenuOpen(true);
+  });
+
+  closeMenu.addEventListener('click', () => {
+    setMenuOpen(false);
   });
 
   mobileMenu.addEventListener('click', e => {

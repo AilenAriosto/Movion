@@ -1,0 +1,33 @@
+mixin legalInline(parts)
+  each part in [].concat(parts)
+    if typeof part === 'string'
+      = part
+    else
+      a(href=part.href)= part.text
+
+mixin legalPage(p = {})
+  - const d = Object.assign({ title: '', updated: '', updatedIso: '', sections: [] }, p)
+  - const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  article.legal
+    header.legal__header
+      h1.legal__title= d.title
+      if d.updated
+        p.legal__meta 
+          | Last updated: 
+          time(datetime=d.updatedIso)= d.updated
+
+    .legal__layout
+      .legal__body
+        each s in d.sections
+          - const id = s.id || slug(s.title)
+          section.legal__section(id=id aria-labelledby=`${id}-title`)
+            h2.legal__heading(id=`${id}-title`)= s.title
+            each block in s.content
+              if block && block.list
+                ul
+                  each item in block.list
+                    li
+                      +legalInline(item)
+              else
+                p
+                  +legalInline(block)

@@ -1,0 +1,170 @@
+//- authForm.pug — componente de formularios de autenticación
+//-
+//- Variantes:
+//-   +loginForm({ action, switchHref, forgotHref, notice?, error?, demoRedirect? })
+//-   +signupForm({ action, switchHref, termsHref, privacyHref, demoRedirect? })
+//-   +forgotPasswordForm({ action, switchHref, demoRedirect? })
+//-   +resetPasswordForm({ action, demoRedirect? })
+//-
+//- Mensajes (error general / aviso):
+//-   · con backend: pasá `error` / `notice` al mixin (se renderizan en el HTML) o usá AuthForm.setError() desde JS
+//-   · en un sitio estático: ?error=invalid | unavailable  y  ?status=password-updated | signed-out | email-verified
+//- `demoRedirect` (solo sin backend): al enviar un formulario válido navega a esa página, sin enviar datos.
+
+//- f: { name, label, type?, autocomplete, placeholder?, minlength?, required?, matches?, rules?, link?, errors? }
+//-   type 'checkbox': `label` es una lista de textos y enlaces ['Acepto ', { text, href }]
+//-   rules: [{ rule: 'min' | 'letter' | 'number', text }] → lista de requisitos visible que se tilda al escribir
+//-   matches: nombre de otro campo con el que debe coincidir (ej. confirmar contraseña)
+//-   link: { text, href } → enlace bajo el campo (ej. "Forgot your password?")
+//-   errors: { required, type, short, rules, match }
+mixin authField(prefix, f)
+  - const id = `${prefix}-${f.name}`
+  - const isPassword = f.type === 'password'
+  - const errors = f.errors || {}
+  - const describedby = [f.rules ? `${id}-rules` : '', `${id}-error`].filter(Boolean).join(' ')
+
+  if f.type === 'checkbox'
+    .auth-field.auth-field--checkbox
+      label.auth-field__check
+        input.auth-field__checkbox(type='checkbox' id=id name=f.name required=f.required !== false aria-describedby=describedby data-error-required=errors.required)
+        span
+          each part in [].concat(f.label)
+            if typeof part === 'string'
+              = part
+            else
+              a(href=part.href)= part.text
+      .auth-field__meta
+        p.auth-field__error(id=`${id}-error` aria-live='polite')
+  else
+    .auth-field
+      label.auth-field__label(for=id)= f.label
+      .auth-field__control
+        input.auth-field__input(class=isPassword ? 'auth-field__input--password' : null id=id type=f.type || 'text' name=f.name autocomplete=f.autocomplete placeholder=f.placeholder required=f.required !== false minlength=f.minlength aria-describedby=describedby data-matches=(f.matches ? `${prefix}-${f.matches}` : null) data-error-required=errors.required data-error-type=errors.type data-error-short=errors.short data-error-rules=errors.rules data-error-match=errors.match)
+        if isPassword          
+          button.auth-field__toggle(type='button' hidden aria-label='Show password' aria-pressed='false' aria-controls=id)
+            svg.auth-field__eye(xmlns='http://www.w3.org/2000/svg', width='1em', height='1em', viewBox='0 0 24 24')
+              path(d='M0 0h24v24H0z', fill='none')
+              g(fill='none', stroke='currentColor', stroke-linecap='round', stroke-linejoin='round', stroke-width='2')
+                path(d='M21.257 10.962c.474.62.474 1.457 0 2.076C19.764 14.987 16.182 19 12 19s-7.764-4.013-9.257-5.962a1.69 1.69 0 0 1 0-2.076C4.236 9.013 7.818 5 12 5s7.764 4.013 9.257 5.962')
+                circle(cx='12', cy='12', r='3')
+            svg.auth-field__eye-off(xmlns='http://www.w3.org/2000/svg', width='1em', height='1em', viewBox='0 0 24 24')
+              path(d='M0 0h24v24H0z', fill='none')
+              path(fill='none', stroke='currentColor', stroke-linecap='round', stroke-linejoin='round', stroke-width='2', d='M2 10s3.5 4 10 4s10-4 10-4M4 11.645L2 14m20 0l-1.996-2.352M8.914 13.68L8 16.5m7.063-2.812L16 16.5')
+      if f.rules
+        ul.auth-field__rules(id=`${id}-rules`)
+          each r in f.rules
+            li.auth-field__rule(data-rule=r.rule data-met='false')
+              span.auth-field__rule-mark(aria-hidden='true')
+              span= r.text
+      .auth-field__meta
+        p.auth-field__error(id=`${id}-error` aria-live='polite')
+        if f.link
+          a.auth-field__link(href=f.link.href)= f.link.text
+
+mixin authForm(c)
+  - const H = 'h' + (c.headingLevel || 2)
+  form.authForm(action=c.action || '#' method=c.method || 'post' novalidate data-authForm data-demo-redirect=c.demoRedirect aria-labelledby=`${c.id}-heading`)&attributes(attributes)
+    #{H}(class=(c.titleVisible ? 'authForm__title' : 'authForm__sr') id=`${c.id}-heading`)= c.title
+    if c.switchLabel
+      a.authForm__switch(href=c.switchHref || '#')= c.switchLabel
+    if c.intro
+      p.authForm__intro= c.intro
+
+    p.authForm__notice(id=`${c.id}-notice` role='status')= c.notice || ''
+
+    fieldset.authForm__fields
+      legend.authForm__sr= c.legend
+      each item in c.fields
+        if Array.isArray(item)
+          .auth-field-row
+            each f in item
+              +authField(c.id, f)
+        else
+          +authField(c.id, item)
+
+    p.authForm__error(id=`${c.id}-error` role='alert')= c.error || ''
+
+    button.authForm__submit(type='submit')= c.submitLabel
+    if c.footerLink
+      a.authForm__footer-link(href=c.footerLink.href)= c.footerLink.text
+
+//- ---------- Variantes ----------
+mixin loginForm(opts)
+  - const o = Object.assign({ id: 'login', action: '#', switchHref: '#', forgotHref: './forgot_password.html' }, opts)
+  +authForm({
+    id: o.id,
+    action: o.action,
+    method: o.method,
+    notice: o.notice,
+    error: o.error,
+    demoRedirect: o.demoRedirect,
+    title: 'Log in',
+    legend: 'Account credentials',
+    switchLabel: 'Create account',
+    switchHref: o.switchHref,
+    submitLabel: 'Login',
+    fields: [
+      { name: 'username', label: 'Username', autocomplete: 'username', errors: { required: 'Enter your username.' } },
+      { name: 'password', label: 'Password', type: 'password', autocomplete: 'current-password', link: { text: 'Forgot your password?', href: o.forgotHref }, errors: { required: 'Enter your password.' } }
+    ]
+  })&attributes(attributes)
+
+mixin signupForm(opts)
+  - const o = Object.assign({ id: 'signup', action: '#', switchHref: '#', termsHref: './terms.html', privacyHref: './privacy.html' }, opts)
+  +authForm({
+    id: o.id,
+    action: o.action,
+    method: o.method,
+    demoRedirect: o.demoRedirect,
+    title: 'Sign up',
+    legend: 'Create your account',
+    switchLabel: 'login',
+    switchHref: o.switchHref,
+    submitLabel: 'Sign up',
+    fields: [
+      [
+        { name: 'firstName', label: 'Name', autocomplete: 'given-name', placeholder: 'Jane', errors: { required: 'Enter your name.' } },
+        { name: 'lastName', label: 'LastName', autocomplete: 'family-name', placeholder: 'Doe', errors: { required: 'Enter your last name.' } }
+      ],
+      { name: 'email', label: 'Email', type: 'email', autocomplete: 'email', placeholder: 'you@example.com', errors: { required: 'Enter your email.', type: 'Enter a valid email address.' } },
+      { name: 'password', label: 'Password', type: 'password', autocomplete: 'new-password', minlength: 8, rules: [{ rule: 'min', text: 'At least 8 characters' }, { rule: 'number', text: 'At least one number' }], errors: { required: 'Create a password.', short: 'Use at least 8 characters.', rules: 'Use at least 8 characters and one number.' } },
+      { name: 'terms', type: 'checkbox', label: ['I accept the ', { text: 'Terms of Use', href: o.termsHref }, ' and the ', { text: 'Privacy Policy', href: o.privacyHref }, '.'], errors: { required: 'You need to accept the terms to create an account.' } }
+    ]
+  })&attributes(attributes)
+
+mixin forgotPasswordForm(opts)
+  - const o = Object.assign({ id: 'forgot', action: '#', switchHref: './login.html' }, opts)
+  +authForm({
+    id: o.id,
+    action: o.action,
+    method: o.method,
+    demoRedirect: o.demoRedirect,
+    title: 'Forgot your password?',
+    headingLevel: 1,
+    titleVisible: true,
+    legend: 'Reset your password',
+    intro: "Enter your email and we'll send you a link to reset your password.",
+    footerLink: { text: 'Back to login', href: o.switchHref },
+    submitLabel: 'Send reset link',
+    fields: [
+      { name: 'email', label: 'Email', type: 'email', autocomplete: 'email', placeholder: 'you@example.com', errors: { required: 'Enter your email.', type: 'Enter a valid email address.' } }
+    ]
+  })&attributes(attributes)
+
+mixin resetPasswordForm(opts)
+  - const o = Object.assign({ id: 'reset', action: '#' }, opts)
+  +authForm({
+    id: o.id,
+    action: o.action,
+    method: o.method,
+    demoRedirect: o.demoRedirect,
+    title: 'Choose a new password',
+    headingLevel: 1,
+    titleVisible: true,
+    legend: 'New password',
+    submitLabel: 'Update password',
+    fields: [
+      { name: 'password', label: 'New password', type: 'password', autocomplete: 'new-password', minlength: 8, rules: [{ rule: 'min', text: 'At least 8 characters' }, { rule: 'number', text: 'At least one number' }], errors: { required: 'Create a password.', short: 'Use at least 8 characters.', rules: 'Use at least 8 characters and one number.' } },
+      { name: 'confirm', label: 'Confirm password', type: 'password', autocomplete: 'new-password', placeholder: 'Repeat your password', matches: 'password', errors: { required: 'Repeat your password.', match: 'The passwords do not match.' } }
+    ]
+  })&attributes(attributes)

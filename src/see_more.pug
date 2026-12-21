@@ -1,0 +1,23 @@
+extends ./layout/_base.pug
+
+block title
+	| See More | Movion 
+
+block sidebar 
+	+sidebar({ active: 'home', logout: { href: './login.html?status=signed-out' } })
+
+block main 
+	- const base = './see_more.html'
+	- const page = 3
+	- const pages = 12
+	- const noResults = false
+
+	.genrePage
+		.genrePage__content
+			h1.recommend__title See more
+
+			if noResults
+				+emptyState({ title: 'No Action titles match these filters', actionHref: resetHref })
+			else
+				+movieGrid({ title: 'Action titles' })
+				+pagination({ page: page, pages: pages })

@@ -1,27 +1,30 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
   <head>
-    <meta charset="UTF-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Movion — A New Way to Explore Cinema</title>
-    <link href="https://fonts.googleapis.com" rel="preconnect">
-    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&amp;display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&amp;display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&amp;display=swap">
-    <link href="./assets/css/main.css" rel="stylesheet">
+    <meta name="description" content="Search movies, actors and genres, or browse Movion by category.">
+    <link rel="icon" type="image/png" href="./assets/images/logos/faviconIcon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/styles.css">
   </head>
-  <body>
+  <body class="landing">
     <header class="header"><a class="header__logo" href="#"><img alt="Movion" src="./assets/images/logos/logo.svg"></a>
       <nav class="header__nav header__nav--desktop" aria-label="Principal"><a class="header__btn header__btn--signup" href="signup.html">Sign up</a><a class="header__btn header__btn--login" href="login.html">Log in</a></nav>
       <button class="hamburger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><img alt="" src="./assets/images/icons/burguer.svg"></button>
-      <nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil"><a class="header__btn header__btn--signup" href="signup.html">Sign up</a><a class="header__btn header__btn--login" href="login.html">Log in</a></nav>
+      <button class="close" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Close Menu"><img alt="" src="./assets/images/icons/close.svg"></button>
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil"><a class="header__btn header__btn--signup" href="signup.html">Sign up</a><a class="header__btn header__btn--login" href="login.html">Log in    </a></nav>
     </header>
     <main>
-      <section class="hero" aria-label="Hero - Gravity">
-        <h1 class="hero__headline">A new way to<br>explore cinema.</h1>
-        <div class="hero__info">
+      <section class="heroLanding" aria-label="Hero - Gravity">
+        <h1 class="heroLanding__headline">A new way to<br>explore cinema.</h1>
+        <div class="heroLanding__info">
           <div class="release" aria-label="Release date" role="complementary"><span class="release__title">Release date:</span><span class="release__date">October 4, 2013</span><span class="release__country">(Canada)</span></div>
           <div class="ratings" aria-label="Movie ratings" role="complementary">
             <div class="ratings__item">
@@ -42,15 +45,15 @@
       <section class="posters" aria-label="Featured movies">
         <div class="fan-container"> 
           <div class="pivot">
-            <div class="poster"><img alt="Movie 1" src="./assets/images/movies/movie1.jpg"></div>
-            <div class="poster"><img alt="Movie 2" src="./assets/images/movies/movie2.jpg"></div>
-            <div class="poster"><img alt="Movie 3" src="./assets/images/movies/movie3.jpg"></div>
-            <div class="poster"><img alt="Movie 4" src="./assets/images/movies/movie4.jpg"></div>
-            <div class="poster"><img alt="Movie 5" src="./assets/images/movies/movie5.jpg"></div>
-            <div class="poster"><img alt="Movie 6" src="./assets/images/movies/movie6.jpg"></div>
-            <div class="poster"><img alt="Movie 7" src="./assets/images/movies/movie7.jpg"></div>
-            <div class="poster"><img alt="Movie 8" src="./assets/images/movies/movie8.jpg"></div>
-            <div class="poster"><img alt="Movie 9" src="./assets/images/movies/movie9.jpg"></div>
+            <div class="posters__poster"><img alt="Movie 1" src="./assets/images/movies/movie1.jpg"></div>
+            <div class="posters__poster"><img alt="Movie 2" src="./assets/images/movies/movie2.jpg"></div>
+            <div class="posters__poster"><img alt="Movie 3" src="./assets/images/movies/movie3.jpg"></div>
+            <div class="posters__poster"><img alt="Movie 4" src="./assets/images/movies/movie4.jpg"></div>
+            <div class="posters__poster"><img alt="Movie 5" src="./assets/images/movies/movie5.jpg"></div>
+            <div class="posters__poster"><img alt="Movie 6" src="./assets/images/movies/movie6.jpg"></div>
+            <div class="posters__poster"><img alt="Movie 7" src="./assets/images/movies/movie7.jpg"></div>
+            <div class="posters__poster"><img alt="Movie 8" src="./assets/images/movies/movie8.jpg"></div>
+            <div class="posters__poster"><img alt="Movie 9" src="./assets/images/movies/movie9.jpg"></div>
           </div>
         </div>
         <h2 class="tagline">Step into a world of<br>endless stories.</h2>
@@ -77,10 +80,7 @@
         </div>
       </section>
     </main>
-    <footer class="footer"><a class="footer__logo" href="#"><img alt="Logo" src="./assets/images/logos/logo.svg"></a>
-      <p class="footer__copy">All right reserved</p>
-      <nav class="footer__links" aria-label="Legal"><a href="#">Terms of Use</a><a href="#">Privacy Policy</a></nav>
-    </footer>
+    <footer class="footer footer_full"><span class="footer__logo">Movion</span><span class="footer__rights">All right reserved</span><span class="footer__links"><a href="terms.html">Terms of Use</a> | <a href="privacy.html">Privacy Policy            </a></span></footer>
     <script src="./assets/scripts/main.js"></script>
   </body>
 </html>

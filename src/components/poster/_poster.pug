@@ -5,4 +5,4 @@ mixin poster(p = {})
     img.poster__img(src=d.src alt=d.alt || `${d.title} poster` width='294' height='455')
     h1.poster__title= d.title
     if d.subtitle
-      p.poster__subtitle= d.subtitle
+      h2.poster__subtitle= d.subtitle

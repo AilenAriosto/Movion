@@ -1,3 +1,4 @@
+@use "sass:map";
 @use '../../assets/scss/_tokens.scss' as tokens;
 
 .searchBar {
@@ -13,7 +14,7 @@
   transition: border-color .2s, box-shadow .2s;
 
   &:focus-within {
-    border-color: tokens.$mi-accent;
+    border-color: map.get(tokens.$colors, accent-secondary);
     box-shadow: 0 0 0 3px rgba(5, 144, 154, .35);
   }
 
@@ -23,12 +24,12 @@
     padding: .4rem 0;
     font: inherit;
     font-weight: 400;
-    color: tokens.$mi-text;
+    color: map.get(tokens.$colors, color-text);
     background: transparent;
     border: 0;
 
     &:focus { outline: none; }
-    &::placeholder { color: tokens.$mi-muted; }
+    &::placeholder { color: map.get(tokens.$colors, color-text-secondary); }
   }
 
   &__submit {
@@ -38,14 +39,14 @@
     width: 2.25rem;
     height: 2.25rem;
     padding: 0;
-    color: tokens.$mi-text;
+    color: map.get(tokens.$colors, color-text);
     background: none;
     border: 0;
     border-radius: 50%;
     cursor: pointer;
     transition: color .2s, background .2s;
 
-    &:hover { color: tokens.$mi-accent; background: rgba(255, 255, 255, .08); }
-    &:focus-visible { outline: 2px solid tokens.$mi-accent; outline-offset: 1px; }
+    &:hover { color: map.get(tokens.$colors, accent-secondary); background: rgba(255, 255, 255, .08); }
+    &:focus-visible { outline: 2px solid map.get(tokens.$colors, accent-secondary); outline-offset: 1px; }
   }
 }

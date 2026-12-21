@@ -1,3 +1,4 @@
+@use "sass:map";
 @use '../../assets/scss/_tokens' as tokens;
 
 .movieRatings {
@@ -28,7 +29,7 @@
   }
 
   &__name { overflow-wrap: anywhere; }
-  &__score { color: tokens.$mi-muted; white-space: nowrap; }
+  &__score { color: map.get(tokens.$colors, color-text-secondary); white-space: nowrap; }
 }
 
 

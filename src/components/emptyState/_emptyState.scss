@@ -1,3 +1,4 @@
+@use "sass:map";
 @use '../../assets/scss/_tokens.scss' as tokens;
 
 .emptyState {
@@ -10,7 +11,7 @@
   border-radius: 1.75rem;
 
   &__title { margin: 0; font-size: clamp(1.1rem, 1rem + .5vw, 1.4rem); font-weight: 400; text-wrap: balance; }
-  &__text { margin: 0; max-width: 40ch; color: tokens.$mi-muted; }
+  &__text { margin: 0; max-width: 40ch; color: map.get(tokens.$colors, color-text-secondary); }
 
   &__action {
     margin-top: .5rem;
@@ -19,7 +20,7 @@
     border-radius: 999px;
     transition: border-color .2s, color .2s;
 
-    &:hover { color: tokens.$mi-accent; border-color: tokens.$mi-accent; }
-    &:focus-visible { outline: 2px solid tokens.$mi-accent; outline-offset: 3px; }
+    &:hover { color: map.get(tokens.$colors, accent-secondary); border-color: map.get(tokens.$colors, accent-secondary); }
+    &:focus-visible { outline: 2px solid map.get(tokens.$colors, accent-secondary); outline-offset: 3px; }
   }
 }

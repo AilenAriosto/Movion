@@ -1,0 +1,39 @@
+include ../settings/_mixins.pug
+include ../settings/_variables.pug
+include ../settings/_components.pug
+
+doctype html
+html(lang='en')
+	head
+		meta(charset='utf-8')
+		meta(name='viewport' content='width=device-width, initial-scale=1')
+		title
+			block title 
+				| Movion
+		meta(name="description" content="Search movies, actors and genres, or browse Movion by category.")
+		link(rel='icon' type='image/png' href='./assets/images/logos/faviconIcon.png')
+		link(rel='preconnect' href='https://fonts.googleapis.com')
+		link(rel='preconnect' href='https://fonts.gstatic.com' crossorigin)
+		link(href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet")
+		link(href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet")
+		link(href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet")
+		link(href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet")
+		link(rel='stylesheet' href='./assets/css/styles.css')
+
+	body
+		svg(width='0' height='0' aria-hidden='true' focusable='false' style='position:absolute')
+			clipPath#poster-arc(clipPathUnits='objectBoundingBox')
+				path(d='M0 0.04 Q0.5 -0.04 1 0.04 L1 1 Q0.5 0.92 0 1 Z')  
+		main.login
+			h1.login__title Step into the future
+
+			.login__stage
+				ul.showcase(aria-hidden='true')
+					each poster in posters
+						li.showcase__item(class=poster.featured ? 'is-featured' : null)
+							img.showcase__img(src=`https://picsum.photos/seed/${poster.seed}/300/530` alt='' width='300' height='530' loading='lazy' draggable='false')
+
+				block forms
+
+		script(src='./assets/scripts/main.js' defer)
+		script(src='./assets/scripts/authForm.js' defer)        

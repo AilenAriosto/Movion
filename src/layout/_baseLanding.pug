@@ -1,0 +1,46 @@
+include ../settings/_mixins.pug
+include ../settings/_variables.pug
+include ../settings/_components.pug
+
+doctype html
+html(lang='en')
+	head
+		meta(charset='utf-8')
+		meta(name='viewport' content='width=device-width, initial-scale=1')
+		title Movion — A New Way to Explore Cinema
+		meta(name="description" content="Search movies, actors and genres, or browse Movion by category.")
+		link(rel='icon' type='image/png' href='./assets/images/logos/faviconIcon.png')
+		link(rel='preconnect' href='https://fonts.googleapis.com')
+		link(rel='preconnect' href='https://fonts.gstatic.com' crossorigin)
+		link(href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet")
+		link(href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet")
+		link(href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet")
+		link(href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet")
+		link(rel='stylesheet' href='./assets/css/styles.css')
+
+	body.landing
+		header.header
+			a.header__logo(href='#')
+				img(alt='Movion' src='./assets/images/logos/logo.svg')
+
+			nav.header__nav.header__nav--desktop(aria-label='Principal')
+				a.header__btn.header__btn--signup(href='signup.html') Sign up
+				a.header__btn.header__btn--login(href='login.html') Log in
+
+			button.hamburger(type='button' aria-expanded='false' aria-controls='mobile-menu' aria-label='Menu')
+				img(alt='' src='./assets/images/icons/burguer.svg')
+			button.close(type='button' aria-expanded='false' aria-controls='mobile-menu' aria-label='Close Menu')
+				img(alt='' src='./assets/images/icons/close.svg')
+
+
+			nav#mobile-menu.mobile-menu(aria-label='Menú móvil')
+				a.header__btn.header__btn--signup(href='signup.html') Sign up
+				a.header__btn.header__btn--login(href='login.html') Log in    
+
+		main
+			block main
+
+		+footerFull
+
+
+		script(src="./assets/scripts/main.js")

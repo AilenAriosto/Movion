@@ -1,14 +1,9 @@
-//- reco-intro — card de introducción: imagen decorativa + en qué se basan las recomendaciones
-//- +recoIntro({ factors: ['Your watch history', 'Your answers', 'Your watchlist'], ctaHref: '#preferences' })
-//- `factors` es una lista real (ul): pasale solo los que apliquen (un usuario nuevo no tiene historial).
-mixin recoIntro(i = {})
-  - const d = Object.assign({ image: '../../../dist/assets/images/backgrounds/recommend_robot.png', lead: 'We generated your picks based on:', factors: ['Your watch history', 'Your answers', 'Your watchlist'], cta: 'Update my answers', ctaHref: '#preferences' }, i)
-  article.recoIntro
-    .recoIntro__inner
-      img.recoIntro__image(src=d.image alt='' width='220' height='330')
-      .recoIntro__body
-        p.recoIntro__lead= d.lead
-        ul.recoIntro__factors
-          each factor in d.factors
-            li= factor
-        a.recoIntro__cta(href=d.ctaHref)= d.cta
+mixin recoIntro
+	article.recoIntro
+		.recoIntro__inner
+			img.recoIntro__image(src='../../../dist/assets/images/backgrounds/recommend_robot.png' alt='' width='220' height='330')
+			.recoIntro__body
+				p.recoIntro__lead We generated your picks based on:
+				ul.recoIntro__factors
+						li Your watch history
+						li Your watchlist

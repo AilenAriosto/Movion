@@ -3,13 +3,15 @@ extends ./layout/_base.pug
 block title
 	| Movion
 
+block sidebar 
+	+sidebar({ active: 'home', logout: { href: './login.html?status=signed-out' } })
+
 block main
 	section.hero
-		img.hero__bg(src='../dist/assets/images/banner.png' alt='' width='1600' height='700')
+		img.backgroundPage(src='../dist/assets/images/banner.png' alt='' width='1600' height='700')
 		.hero__content
 			img.hero__brand(src='../dist/assets/images/logos/logo_netflix.png' alt='')
-			h1.hero__title
-				span.hero__title-a Money Heist
+			h1.hero__title Money Heist
 			p.hero__text A criminal mastermind leads a team of skilled robbers to execute the biggest heist in history while battling law, loyalty, and love.
 			.hero__actions
 				a.btn.btn--primary(href='#') Play

@@ -1,28 +1,23 @@
-@use '../_tokens.scss' as tokens;
+@use "sass:map";
+@use '../_tokens' as tokens;
+@use '../_typography' as typography;
 
 .recommend {
-  display: grid;
-  gap: clamp(1.5rem, 4vw, 2.5rem);
-  padding: clamp(2rem, 5vw, 4.5rem) clamp(1rem, 4vw, 60px) 3rem;
+	display: grid;
+	gap: clamp(1.5rem, 4vw, 2.5rem);
+	padding: clamp(2rem, 5vw, 4.5rem) clamp(1rem, 4vw, 60px) 3rem;
+	container: page / inline-size;
 
-  &__title {
-    max-width: 18ch;
-    margin: 0 auto;
-    text-align: center;
-    text-transform: uppercase;
-    text-wrap: balance;
-    font-family: tokens.$mi-font-display;
-    font-size: clamp(1.5rem, 1rem + 2.2vw, 3rem);
-    font-weight: 400;
-    letter-spacing: .08em;
-    line-height: 1.2;
-  }
-
-  // Columna centrada: en pantallas grandes el contenido no se estira de borde a borde
-  &__content {
-    display: grid;
-    gap: clamp(1.25rem, 3vw, 2rem);
-    width: min(100%, 62rem);
-    margin-inline: auto;
-  }
+	&__title {
+		max-width: 18ch;
+		margin: 0 auto;
+		text-align: center;
+		text-transform: uppercase;
+		text-wrap: balance;
+		font-size: clamp(1.5rem, 1rem + 2.2vw, 3rem);
+		font-weight: 400;
+		letter-spacing: .08em;
+		line-height: 1.2;
+		font-family: typography.$font-title-landing;
+	}
 }

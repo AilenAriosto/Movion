@@ -1,7 +1,5 @@
-//- movieGrid — catálogo de películas en grilla. Depende de movieCard.
 //- +movieGrid({ title: 'Action titles', items: [{ title, year, rating, poster?, href? }] })
-//- Sin `items` usa 10 películas de ejemplo. Con lista vacía, mostrá empty-state en su lugar.
-include ../movieCard/_movieCard
+include ../card/_card 
 
 mixin movieGrid(g = {})
   - const sample = [ { title: 'The Dark Knight', year: 2008, rating: 9.0 }, { title: 'The Matrix', year: 1999, rating: 8.7 }, { title: 'Gladiator', year: 2000, rating: 8.5 }, { title: 'Heat', year: 1995, rating: 8.3 }, { title: 'Top Gun: Maverick', year: 2022, rating: 8.2 }, { title: 'Die Hard', year: 1988, rating: 8.2 }, { title: 'Mad Max: Fury Road', year: 2015, rating: 8.1 }, { title: 'Casino Royale', year: 2006, rating: 8.0 }, { title: 'Mission: Impossible – Fallout', year: 2018, rating: 7.7 }, { title: 'John Wick', year: 2014, rating: 7.4 } ]
@@ -11,4 +9,4 @@ mixin movieGrid(g = {})
     ul.movieGrid__list
       each item in d.items
         li
-          +movieCard(item)
+          +card(item)

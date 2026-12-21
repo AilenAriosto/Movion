@@ -1,7 +1,10 @@
 extends ./layout/_base.pug
 
 block title
-	| Actor | Movion 
+	| Genres | Movion 
+
+block sidebar 
+	+sidebar({ active: 'search', logout: { href: './login.html?status=signed-out' } })
 
 block main 
 	- const base = './genre.html'

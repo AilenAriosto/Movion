@@ -1,6 +1,8 @@
-@use '../../assets/scss/_tokens.scss' as tokens;
+@use "sass:map";
+@use '../../assets/scss/_tokens' as tokens;
+@use '../../assets/scss/_typography' as typography;
 
-.poster {
+.poster { 
   &__img {
     display: block;
     width: 100%;
@@ -15,7 +17,7 @@
     text-align: center;
     text-transform: uppercase;
     text-wrap: balance;
-    font-family: tokens.$mi-font-display;
+    font-family: typography.$font-title-landing;
     font-size: clamp(1.25rem, 1rem + 1vw, 2rem);
     font-weight: 400;
     letter-spacing: .04em;
@@ -26,9 +28,8 @@
     margin: .25rem 0 0;
     text-align: center;
     text-transform: uppercase;
-    font-family: tokens.$mi-font-display;
     font-size: clamp(.85rem, .75rem + .4vw, 1.1rem);
     letter-spacing: .1em;
-    color: tokens.$mi-muted;
+    color: map.get(tokens.$colors, color-text-secondary);
   }
 }

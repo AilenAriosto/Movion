@@ -1,7 +1,10 @@
 extends ./layout/_base.pug
 
 block title
-	| Movion
+	| The Dark Knight | Movion 
+
+block sidebar 
+	+sidebar({ active: 'home', logout: { href: './login.html?status=signed-out' } })
 
 block main
 	.movie-detail

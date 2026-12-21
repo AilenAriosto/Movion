@@ -3,6 +3,9 @@ extends ./layout/_base.pug
 block title
 	| Actor | Movion 
 
+block sidebar 
+	+sidebar({ active: 'home', logout: { href: './login.html?status=signed-out' } })
+
 block main 
 	.actor 
 		img.backgroundPage(src='./assets/images/movies/image22.png' alt='' width='1600' height='700')

@@ -1,4 +1,6 @@
-@use '../_tokens.scss' as tokens;
+@use "sass:map";
+@use '../_tokens' as tokens;
+@use '../_typography' as typography;
 
 .profilePage {
   container: page / inline-size;

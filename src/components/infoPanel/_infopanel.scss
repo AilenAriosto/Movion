@@ -1,3 +1,4 @@
+@use "sass:map";
 @use '../../assets/scss/_tokens' as tokens;
 
 .infoPanel {
@@ -7,13 +8,6 @@
   padding: clamp(1.25rem, 1rem + 1vw, 1.75rem) clamp(1.25rem, 1rem + 1.5vw, 2rem);
   @include tokens.glass;
   border-radius: 1.75rem;
-
-  &__title {
-    margin: 0;
-    font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
-    font-weight: 300;
-    line-height: 1.25;
-  }
 
   &__genres {
     display: flex;
@@ -35,7 +29,7 @@
     margin: 0;
     font-size: clamp(.9rem, .85rem + .3vw, 1.1rem);
     line-height: 1.65;
-    color: tokens.$mi-muted;
+    color: map.get(tokens.$colors, color-text-secondary);
 
     & + & { margin-top: -.5rem; }
   }

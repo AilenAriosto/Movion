@@ -1,3 +1,4 @@
+@use "sass:map";
 @use '../../assets/scss/_tokens.scss' as tokens;
 
 .toolbar {
@@ -9,21 +10,21 @@
   border-radius: 1.75rem;
 
   &__sort { display: grid; gap: .5rem; }
-  &__label { font-size: .8rem; color: tokens.$mi-muted; }
+  &__label { font-size: .8rem; color: map.get(tokens.$colors, color-text-secondary); }
 
   &__select {
     width: min(100%, 15rem);
     padding: .45rem 2.25rem .45rem 1rem;
     font: inherit;
     font-size: .9rem;
-    color: tokens.$mi-text;
+    color: map.get(tokens.$colors, color-text);
     appearance: none;
     background: #111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 1rem center;
     border: 1px solid rgba(255, 255, 255, .4);
     border-radius: 999px;
     cursor: pointer;
 
-    &:focus-visible { outline: 2px solid tokens.$mi-accent; outline-offset: 2px; }
+    &:focus-visible { outline: 2px solid map.get(tokens.$colors, accent-secondary); outline-offset: 2px; }
   }
 
   &__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
@@ -32,23 +33,23 @@
     padding: .35rem 1.5rem;
     font: inherit;
     font-weight: 400;
-    color: tokens.$mi-text;
+    color: map.get(tokens.$colors, color-text);
     background: linear-gradient(180deg, #2a2a2a, #0b0b0b);
     border: 1px solid rgba(255, 255, 255, .35);
     border-radius: 999px;
     cursor: pointer;
     transition: border-color .2s, transform .2s;
 
-    &:hover { border-color: tokens.$mi-accent; transform: translateY(-1px); }
-    &:focus-visible { outline: 2px solid tokens.$mi-accent; outline-offset: 3px; }
+    &:hover { border-color: map.get(tokens.$colors, accent-secondary); transform: translateY(-1px); }
+    &:focus-visible { outline: 2px solid map.get(tokens.$colors, accent-secondary); outline-offset: 3px; }
   }
 
   &__clear {
     font-size: .875rem;
-    color: tokens.$mi-muted;
+    color: map.get(tokens.$colors, color-text-secondary);
     text-decoration: underline;
     text-underline-offset: 3px;
-    &:hover { color: tokens.$mi-accent; }
+    &:hover { color: map.get(tokens.$colors, accent-secondary); }
   }
 }
 

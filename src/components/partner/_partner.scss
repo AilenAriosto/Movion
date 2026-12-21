@@ -1,3 +1,4 @@
+@use "sass:map";
 @use '../../assets/scss/_tokens.scss' as tokens;
 
 .partner {
@@ -7,8 +8,6 @@
   padding: 1.25rem 1.5rem;
   @include tokens.glass;
   border-radius: 1.75rem;
-
-  &__title { margin: 0; font-size: 1.25rem; font-weight: 400; }
 
   &__link { display: flex; align-items: center; gap: 1rem; }
 
@@ -28,5 +27,5 @@
     transition: color .2s;
   }
 
-  &__link:hover &__name { color: tokens.$mi-accent; }
+  &__link:hover &__name { color: map.get(tokens.$colors, accent-secondary); }
 }
