@@ -1,3 +1,4 @@
+@use "sass:map";
 @use '../../assets/scss/_tokens.scss' as tokens;
 
 .chipGroup {
@@ -6,7 +7,7 @@
   padding: 0;
   border: 0;
 
-  &__legend { margin-bottom: .5rem; padding: 0; font-size: .8rem; color: tokens.$mi-muted; }
+  &__legend { margin-bottom: .5rem; padding: 0; font-size: .8rem; color: map.get(tokens.$colors, color-text-secondary); }
 
   &__box { container: chips / inline-size; }
 
@@ -30,10 +31,10 @@
 
     &:checked + .chipGroup__chip {
       background: rgba(5, 144, 154, .35);
-      border-color: tokens.$mi-accent;
+      border-color: map.get(tokens.$colors, accent-secondary);
     }
 
-    &:focus-visible + .chipGroup__chip { outline: 2px solid tokens.$mi-accent; outline-offset: 2px; }
+    &:focus-visible + .chipGroup__chip { outline: 2px solid map.get(tokens.$colors, accent-secondary); outline-offset: 2px; }
   }
 
   &__chip {

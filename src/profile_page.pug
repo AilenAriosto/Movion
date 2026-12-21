@@ -1,21 +1,15 @@
 extends ./layout/_base.pug
 
 block title
-	| Movion
+	| User | Movion 
+
+block sidebar 
+	+sidebar({ active: 'profile', logout: { href: './login.html?status=signed-out' } })
 
 block main
 	.profilePage
 		img.backgroundPage(src='https://picsum.photos/seed/city-night-backdrop/1200/600' alt='' width='1200' height='600')
-		.profilePage__hero
-			+poster({ title: 'Tony Miller', alt: 'Tony Miller', subtitle: 'Pro member', src: 'https://picsum.photos/seed/tony-miller/588/910' })
-
-			.profilePage__main
-				+userAbout({ bio: 'Thrillers on Friday nights, sci-fi on weekends. Always taking recommendations.', genres: ['Thriller', 'Sci-Fi', 'Action', 'Crime'] })
-
-				.profilePage__stats
-					+userStat({ label: 'Member since', value: 'Mar 2021' })
-					+userStat({ label: 'Watched this month', value: '18 h 40 min', hint: '11 titles' })
-					+userGems({ earned: 4820, spent: 3600 })
 
 	+row('Top movies', topMovies, false)
 	+row('Movies and tv shows', moviesTv, true)
+	+row('Your watchlist', moviesTv, true)

@@ -1,4 +1,6 @@
+@use "sass:map";
 @use '../../assets/scss/tokens' as tokens;
+@use '../../assets/scss/typography' as typography;
 
 // ---------- Footer ----------
 .footer {
@@ -11,8 +13,12 @@
   font-size: 16px;
   margin-left: 84px;
 
-  &__logo { font-size: 32px; letter-spacing: .02em; }
-  &__links a:hover { color: tokens.$red; }
+  &__logo { 
+    font-size: 32px; 
+    letter-spacing: .02em;
+    font-family: typography.$font-logo;
+  }
+  &__links a:hover { color: map.get(tokens.$colors, red); }
 }
 
 @include tokens.down(tokens.$mi-bp-mobile) {
@@ -23,5 +29,14 @@
     &__rights { display: none; }
     &__logo { font-size: 28px; }
     &__links { font-size: 12px; }
+  }
+}
+
+.footer.footer_full{
+  padding: 3rem 3rem 3rem 3rem;
+  margin-left: 0;
+
+  @include tokens.mobile {
+    padding: 20px 24px;
   }
 }

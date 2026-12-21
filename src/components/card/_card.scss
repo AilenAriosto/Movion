@@ -1,8 +1,8 @@
+@use "sass:map";
 @use '../../assets/scss/_tokens.scss' as tokens;
 @use '../../assets/scss/_typography.scss' as *;
 
-.card {
-  height: 100%;
+.card { 
   position: relative;
   display: block;
   aspect-ratio: 2 / 3;
@@ -10,7 +10,6 @@
   overflow: hidden;
   box-shadow: 0 0 12px rgb(170 166 166 / 48%);
   transition: transform .25s, box-shadow .25s;
-  height: 330px;
   width: 100%;
   opacity: 0.8;
 
@@ -30,7 +29,7 @@
 @include tokens.down(tokens.$mi-bp-mobile) {
   .card,
   .card:nth-child(n+4) {
-    display: block; // anula el ocultado de tablet
+    display: block;
     flex: 0 0 56%;
     scroll-snap-align: start;
   }

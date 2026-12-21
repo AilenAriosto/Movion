@@ -1,0 +1,27 @@
+extends ./layout/_base.pug
+
+block title
+	| History | Movion 
+
+block sidebar 
+	+sidebar({ active: 'history', logout: { href: './login.html?status=signed-out' } })
+
+block main 
+	- const base = './genre.html'
+	- const searchPage = './search.html'
+	- const state = { genre: 'action', q: '', sort: 'popular', year: 'any', rating: 'any', length: 'any' }
+	- const page = 3
+	- const pages = 12
+	- const noResults = false
+	- const resetHref = `${base}?genre=${state.genre}`
+	- const filters = { genre: state.genre, sort: state.sort, year: state.year, rating: state.rating, length: state.length }
+
+	.genrePage
+		.genrePage__content
+			h1.recommend__title Your history
+
+			if noResults
+				+emptyState({ title: 'No Action titles match these filters', actionHref: resetHref })
+			else
+				+movieGrid({ title: 'Action titles' })
+				+pagination({ page: page, pages: pages, base: base, params: Object.assign({ q: state.q }, filters) })

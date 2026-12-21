@@ -1,0 +1,7 @@
+extends ./layout/_baseForms.pug
+
+block title
+	| Sign Up Success | Movion
+
+block forms
+	+authStatus({ id: 'signup_success', icon: 'check', title: 'Account created', text: 'We sent a verification link to your email. Open it to activate your account.', actionLabel: 'Go to login', actionHref: './login.html', secondaryLabel: 'Resend email', secondaryHref: '#' })

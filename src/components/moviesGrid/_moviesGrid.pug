@@ -1,0 +1,13 @@
+mixin row(title, items)
+  section.row
+    header.row__head
+      h2.row__title= title
+      a.row__more(href='see_more.html' aria-label=`Ver más: ${title}`)
+        span.row__more-text See more
+        svg.icon(viewBox='0 0 24 24' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round')
+          path(d='M9 5l7 7-7 7')            
+    ul.row__list
+      each item in items
+        - const slug = item.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+        li
+          +card(slug)

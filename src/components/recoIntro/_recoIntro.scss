@@ -1,3 +1,4 @@
+@use "sass:map";
 @use '../../assets/scss/_tokens.scss' as tokens;
 
 
@@ -20,8 +21,12 @@
     width: 100%;
     aspect-ratio: 3 / 3;
     border-radius: 1.5rem;
-    /* height: 100%; */
     object-fit: cover;
+    object-position: top;
+  }
+
+  &__body{
+    text-align: left;
   }
 
   &__lead { margin: 0; font-size: clamp(1rem, .9rem + .5vw, 1.25rem); }
@@ -32,21 +37,9 @@
     margin: .75rem 0 0;
     padding: 0;
     list-style: none;
-    color: tokens.$mi-muted;
+    color: map.get(tokens.$colors, color-text-secondary);
 
     li::before { content: '–'; margin-right: .6em; }
-  }
-
-  &__cta {
-    display: inline-block;
-    margin-top: 1.25rem;
-    padding: .4rem 1.25rem;
-    border: 1px solid rgba(255, 255, 255, .5);
-    border-radius: 999px;
-    transition: border-color .2s, color .2s;
-
-    &:hover { color: tokens.$mi-accent; border-color: tokens.$mi-accent; }
-    &:focus-visible { outline: 2px solid tokens.$mi-accent; outline-offset: 3px; }
   }
 }
 

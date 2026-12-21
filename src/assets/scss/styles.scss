@@ -1,43 +1,40 @@
-@use '_tokens.scss' as tokens;
-@use '_typography.scss' as *;
+@use '_tokens' as tokens;
+@use '_typography' as typography;
 
 // ---------- Base ----------
 @use '_base.scss' as *; 
+@use '_buttons' as *;
 
 // ---------- Components ----------
 @use '../../components/sidebar/_sidebar' as *; 
 @use '../../components/footer/_footer' as *;   
 
+@use '../../components/moviesGrid/_moviesGrid' as *;
 @use '../../components/card/_card' as *;
+
 @use '../../components/infoPanel/_infopanel' as *;
 @use '../../components/castCarousel/_castCarousel' as *;  
 @use '../../components/movieCredits/_movieCredits' as *;
 @use '../../components/movieRatings/_movieRatings' as *;
 @use '../../components/movieTrailer/_movieTrailer' as *;
 @use '../../components/watch/_watch' as *;
+
 @use '../../components/poster/_poster' as *;
 @use '../../components/partner/_partner' as *;
 @use '../../components/actorInfo/_actorInfo' as *;
-@use '../../components/userAbout/_userAbout' as *;
-@use '../../components/userGems/_userGems' as *;
-@use '../../components/userStat/_userStat' as *;
 
 @use '../../components/recoIntro/_recoIntro' as *;
-@use '../../components/recoPreferences/_recoPreferences' as *;
-@use '../../components/recoResults/_recoResults' as *;
 
 @use '../../components/toolbar/_toolbar' as *;
 @use '../../components/chipGroup/_chipGroup' as *;
 @use '../../components/emptyState/_emptyState' as *;
-@use '../../components/genreHero/_genreHero' as *;
+@use '../../components/genreHero/_genreHero' as *; 
 @use '../../components/genreGrid/_genreGrid' as *;
 @use '../../components/genreTitle/_genreTitle' as *;
-@use '../../components/movieCard/_movieCard' as *;
 @use '../../components/movieGrid/_movieGrid' as *;
 @use '../../components/pagination/_pagination' as *;
 @use '../../components/searchBar/_searchBar' as *;
-
-
+@use '../../components/legalPage/_legal-page' as *;
 
 // ---------- Layout ----------
 @use './layout/_actor' as *;
@@ -47,258 +44,5 @@
 @use './layout/_recommend' as *;
 @use './layout/_genre' as *;
 @use './layout/_search' as *;
-
-
-// ---------- Layout principal ----------
-.main {
-  position: relative;
-  margin-left: tokens.$sidebar-w;
-  min-width: 0;
-  overflow: hidden;
-}
-
-// ---------- Hero ----------
-.hero {
-  position: relative;
-  min-height: 80vh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  padding: 40px 60px;
-
-  &__bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(90deg, tokens.$bg 0%, rgba(tokens.$bg, .2) 55%, transparent 100%),
-      linear-gradient(0deg, tokens.$bg 0%, transparent 35%);
-  }
-
-  &__content {
-    position: relative;
-    z-index: 1;
-    max-width: 520px;
-  }
-
-  &__brand {
-    display: block;
-    color: tokens.$red;
-    font-weight: 700;
-    font-size: 40px;
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-
-  &__title {
-    display: flex;
-    gap: 6px;
-    font-size: clamp(40px, 5vw, 64px);
-    font-weight: 700;
-    line-height: 1;
-    text-transform: uppercase;
-    letter-spacing: -.03em;
-    @include urbanist-font-regular();
-    font-weight: bold;
-    margin-top: 20px;
-  }
-
-  &__text {
-    margin-top: 20px;
-    max-width: 330px;
-    font-size: 13px;
-    color: tokens.$muted;
-  }
-
-  &__actions {
-    margin-top: 20px;
-    display: flex;
-    align-items: center;
-    gap: 28px;
-  }
-}
-
-.btn {
-  font-size: 19px;
-  transition: background .2s, color .2s;
-
-  &--primary {
-    padding: 8px 48px;
-    border-top-left-radius: 16px;
-    border-bottom-right-radius: 16px;
-    border: 2px solid tokens.$red-dark;
-    @include urbanist-font-regular;
-    font-size: 2rem;
-    background: tokens.$red;
-    --color: #64c0ec;
-    position: relative;
-    overflow: hidden;
-    transition: .5s;
-    color: tokens.$text;
-    z-index: 1;
-    cursor: pointer;
-    &:hover { background: tokens.$red; }
-  }
-
-  &--primary::before,
-  &--primary::after {
-      content: '';
-      display: block;
-      width: 50px;
-      height: 50px;
-      transform: translate(-50%, -50%);
-      position: absolute;
-      border-radius: 50%;
-      z-index: -1;
-      background-color: tokens.$red-dark;
-      transition: 1s ease;
-  }
-
-  &--primary::before {
-      top: -1em;
-      left: -1em;
-  }
-
-  &--primary::after {
-      left: calc(100% + 1em);
-      top: calc(100% + 1em);
-  }
-
-  &--primary:hover::before,
-  &--primary:hover::after {
-      height: 410px;
-      width: 410px;
-  }
-
-  &--primary:active{
-    color: brown;
-  }
-
-  &--link {
-    text-decoration: underline;
-    text-underline-offset: 5px;
-    &:hover { color: tokens.$red; }
-    font-size: 2rem;
-    @include urbanist-font-regular();
-  }
-}
-
-// ---------- Filas de películas ----------
-.row {
-  padding: 0 60px 40px 60px;
-  margin-top: 36px;
-
-  &__head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 22px;
-  }
-  
-  &__more {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 18px;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    svg { display: none; width: 22px; height: 22px; }
-    &:hover { color: tokens.$red; }
-    &--mobile-only { display: none; }
-  }
-
-  &__list {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: tokens.$gap;
-  }
-}
-
-// ---------- Tablet ----------
-@include tokens.down(tokens.$bp-tablet) {
-  
-
-  .row {
-    padding: 0 0 0 28px;
-    &__list { grid-template-columns: repeat(3, 1fr); }
-    .card:nth-child(n+4) { display: none; }
-  }
-}
-
-// ---------- Mobile ----------
-@include tokens.down(tokens.$mi-bp-mobile) {
-  .main { margin-left: 0;padding-top: 70px; }
-  .backdrop { height: 360px; width: 100%; opacity: .2; }
-
-  .hero {
-    min-height: 480px;
-    align-items: flex-end;
-    padding: 20px 38px;
-    &::after {
-      background: linear-gradient(0deg, tokens.$bg 8%, rgba(tokens.$bg, .1) 70%);
-    }
-    &__content { padding: 24px 16px 32px; max-width: none; }
-    &__brand { font-size: 34px; }
-    &__title { font-size: 56px; }
-    &__text { max-width: 280px; font-size: 14px; }
-    &__actions { gap: 20px; }
-  }
-
-  .btn { font-size: 22px; &--primary { padding: 6px 40px; } }
-
-  .row {
-    padding: 0 0 0 20px;
-    margin-top: 28px;
-
-    &__head { padding: 0 16px; margin-bottom: 16px; }
-    &__title { font-size: 26px; }
-    &__more-text { display: none; }
-    &__more { text-decoration: none; .icon { display: block; } }
-    &__more--mobile-only { display: inline-flex; }
-
-    &__list {
-      display: flex;
-      gap: 14px;
-      // padding: 8px 16px 18px;
-      overflow-x: auto;
-      padding: 10px;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: 16px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      &::-webkit-scrollbar { display: none; }
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; scroll-behavior: auto !important; }
-}
-
-
-.mi-panel{
-  @include tokens.mi-glass;
-}
-
-.backgroundPage{
-    position: absolute;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    object-fit: cover;
-    opacity: 0.32;
-    pointer-events: none;
-    mask-image: linear-gradient(to left, #000 20%, transparent 100%), linear-gradient(to bottom, #000 40%, transparent 100%);
-    mask-composite: intersect;
-    -webkit-mask-composite: source-in;
-}
-
+@use './layout/_hero' as *;
+@use './layout/_landing' as *;

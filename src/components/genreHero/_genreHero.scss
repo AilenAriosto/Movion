@@ -1,4 +1,6 @@
-@use '../../assets/scss/_tokens.scss' as tokens;
+@use "sass:map";
+@use '../../assets/scss/_tokens' as tokens;
+@use '../../assets/scss/_typography' as typography;
 
 .genreHero {
   container: hero / inline-size;
@@ -8,11 +10,11 @@
   &__back {
     justify-self: start;
     font-size: .9rem;
-    color: tokens.$mi-muted;
+    color: map.get(tokens.$colors, color-text-secondary);
     transition: color .2s;
 
-    &:hover { color: tokens.$mi-accent; }
-    &:focus-visible { outline: 2px solid tokens.$mi-accent; outline-offset: 3px; }
+    &:hover { color: map.get(tokens.$colors, accent-secondary); }
+    &:focus-visible { outline: 2px solid map.get(tokens.$colors, accent-secondary); outline-offset: 3px; }
   }
 
   &__banner {
@@ -55,7 +57,6 @@
 
   &__title {
     margin: 0;
-    font-family: tokens.$mi-font-display;
     font-size: clamp(1.5rem, 1rem + 3cqi, 3rem);
     font-weight: 400;
     letter-spacing: .1em;
@@ -63,7 +64,7 @@
     text-shadow: 0 1px 2px #000, 0 0 12px rgba(0, 0, 0, .9);
   }
 
-  &__count { margin: 0; font-size: .9rem; color: tokens.$mi-muted; }
+  &__count { margin: 0; font-size: .9rem; color: map.get(tokens.$colors, color-text-secondary); }
 }
 
 @container hero (max-width: 480px) {

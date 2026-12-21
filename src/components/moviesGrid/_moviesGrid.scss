@@ -1,0 +1,76 @@
+@use "sass:map";
+@use '../../assets/scss/_tokens' as tokens;
+@use '../../assets/scss/_typography' as typography;
+
+// ---------- Filas de películas ----------
+.row {
+  padding: 0 60px 40px 60px;
+  margin-top: 36px;
+
+  &__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 22px;
+  }
+  
+  &__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 18px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    svg { display: none; width: 22px; height: 22px; }
+    &:hover { color: map.get(tokens.$colors, red); }
+    &--mobile-only { display: none; }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: tokens.$gap;
+  }
+}
+
+// ---------- Tablet ----------
+@media (min-width: #{tokens.$mi-bp-mobile + 1}) and (max-width: #{tokens.$bp-tablet}) {
+  .row {
+    padding: 0 28px 40px;
+    &__list { grid-template-columns: repeat(3, minmax(0, 220px)); }
+    &__list > li:nth-child(n+4) { display: none; }
+  }
+}
+
+@include tokens.down(tokens.$mi-bp-mobile) {
+  .row {
+    padding: 0 0 0 20px;
+    margin-top: 28px;
+
+    &__head { padding: 0 16px; margin-bottom: 16px; }
+    &__more-text { display: none; }
+    &__more { text-decoration: none; .icon { display: block; } }
+    &__more--mobile-only { display: inline-flex; }
+
+    
+    
+    &__list {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 10px;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 16px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar { display: none; }
+    }
+
+    &__list > li { 
+      flex: 0 0 clamp(140px, 44%, 220px); 
+      scroll-snap-align: start; 
+    }
+  }
+}

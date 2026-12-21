@@ -1,3 +1,4 @@
+@use "sass:map";
 @use '../../assets/scss/_tokens.scss' as tokens;
 
 .watch { 
@@ -20,7 +21,7 @@
     font-size: .65rem;
     text-transform: uppercase;
     letter-spacing: .05em;
-    color: tokens.$mi-muted;
+    color: map.get(tokens.$colors, color-text-secondary);
   }
 
   &__logos {

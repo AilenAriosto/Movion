@@ -1,0 +1,82 @@
+@use "sass:map";
+@use '../_tokens' as tokens;
+@use '../_typography' as typography;
+
+// ---------- Hero ----------
+.hero {
+  position: relative;
+  min-height: 80vh;
+  display: flex; 
+  align-items: center;
+  overflow: hidden;
+  padding: 40px 60px;
+
+  .backgroundPage {
+    opacity: 1;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, map.get(tokens.$colors, bg) 0%, rgba(map.get(tokens.$colors, bg), .2) 55%, transparent 100%),
+      linear-gradient(0deg, map.get(tokens.$colors, bg) 0%, transparent 35%);
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+  }
+
+  &__brand {
+    display: block;
+    color: map.get(tokens.$colors, red);
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  &__title {
+    display: flex;
+    gap: 6px;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: -.03em;
+    margin-top: 20px;
+  }
+
+  &__text {
+    margin-top: 20px;
+    max-width: 330px;
+    color: map.get(tokens.$colors, muted);
+  }
+
+  &__actions {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+}
+
+@include tokens.down(tokens.$mi-bp-mobile) {
+
+  .hero {
+    min-height: 480px;
+    align-items: flex-end;
+    padding: 20px 38px;
+    &::after {
+      background: linear-gradient(0deg, map.get(tokens.$colors, bg) 8%, rgba(map.get(tokens.$colors, bg), .1) 70%);
+    }
+    &__content { padding: 24px 16px 32px; max-width: none; }
+    &__brand { font-size: 34px; }
+    &__title { font-size: 56px; }
+    &__text { max-width: 280px; }
+    &__actions { gap: 20px; }
+  }
+}

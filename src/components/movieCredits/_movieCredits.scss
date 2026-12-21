@@ -1,3 +1,4 @@
+@use "sass:map";
 @use '../../assets/scss/_tokens' as tokens;
  
 .movieCredits {
@@ -25,9 +26,9 @@
 
   &__value {
     margin: 0;
-    color: tokens.$mi-muted;
+    color: map.get(tokens.$colors, color-text-secondary);
     overflow-wrap: anywhere;
-    a:hover { color: tokens.$mi-accent; }
+    a:hover { color: map.get(tokens.$colors, accent-secondary); }
   }
 }
 

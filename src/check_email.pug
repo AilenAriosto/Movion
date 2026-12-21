@@ -1,0 +1,7 @@
+extends ./layout/_baseForms.pug
+
+block title
+	| Forgot password | Movion
+
+block forms
+	+authStatus({ id: 'check-email', icon: 'mail', title: 'Check your email', text: "If an account exists for that address, we've sent you a link to reset your password. The link expires in 1 hour.", actionLabel: 'Back to login', actionHref: './login.html', secondaryLabel: 'Use a different email', secondaryHref: './forgot_password.html' })

@@ -1,9 +1,0 @@
-//- userStat — un dato del usuario: etiqueta, valor y una aclaración opcional
-//- +userStat({ label: 'Watched this month', value: '18 h 40 min', hint: '11 titles' })
-mixin userStat(s = {})
-  - const d = Object.assign({ label: 'Member since', value: 'Mar 2021', hint: '' }, s)
-  dl.userStat
-    dt.userStat__label= d.label
-    dd.userStat__value= d.value
-    if d.hint
-      dd.userStat__hint= d.hint

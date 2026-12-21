@@ -1,0 +1,19 @@
+@use '../assets/scss/_tokens' as tokens;
+
+// Enlace "Skip to content": invisible hasta que recibe el foco con el teclado
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 100;
+  padding: .5rem 1rem;
+  background: #000;
+  border: 1px solid tokens.$mi-accent;
+  border-radius: .5rem;
+  transition: top .15s;
+
+  &:focus { top: 1rem; }
+}
+
+// Páginas sin sidebar (login, registro...): el contenido ocupa todo el ancho
+.main.main--full { margin-left: 0; }

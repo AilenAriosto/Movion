@@ -1,4 +1,6 @@
-@use '../../assets/scss/_tokens.scss' as tokens;
+@use "sass:map";
+@use '../../assets/scss/_tokens' as tokens;
+@use '../../assets/scss/_typography' as typography;
 
 .genreTitle {
   &__link {
@@ -12,7 +14,7 @@
     transition: transform .25s, box-shadow .25s;
 
     &:hover { transform: translateY(-3px); box-shadow: 0 0 22px rgba(5, 144, 154, .5); }
-    &:focus-visible { outline: 2px solid tokens.$mi-accent; outline-offset: 3px; }
+    &:focus-visible { outline: 2px solid map.get(tokens.$colors, accent-secondary); outline-offset: 3px; }
   }
 
   // Cada imagen ocupa toda la tarjeta y se recorta en una franja diagonal paralela a las otras
@@ -33,14 +35,12 @@
 
   &__link:hover &__img { transform: scale(1.05); }
 
-  // El nombre va sobre un degradado oscuro: sobre un collage cargado, el texto solo no se lee
   &__label {
     position: absolute;
     inset: 0;
     display: grid;
     place-items: center;
     background: radial-gradient(closest-side, rgba(0, 0, 0, .6), transparent);
-    font-family: tokens.$mi-font-display;
     font-size: clamp(.85rem, .7rem + .8vw, 1.25rem);
     letter-spacing: .1em;
     text-transform: uppercase;
