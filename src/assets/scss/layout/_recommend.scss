@@ -1,6 +1,6 @@
 @use "sass:map";
-@use '../_tokens' as tokens;
-@use '../_typography' as typography;
+@use '../abstracts/_tokens' as tokens;
+@use '../base/_typography' as typography;
 
 .recommend {
 	display: grid;
@@ -18,6 +18,6 @@
 		font-weight: 400;
 		letter-spacing: .08em;
 		line-height: 1.2;
-		font-family: typography.$font-title-landing;
+		@include typography.font-title-landing();
 	}
 }

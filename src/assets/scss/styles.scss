@@ -1,11 +1,12 @@
-@use '_tokens' as tokens;
-@use '_typography' as typography;
+// ---------- Abstracts ----------
+@use './abstracts/_tokens' as tokens;
 
 // ---------- Base ----------
-@use '_base.scss' as *; 
-@use '_buttons' as *;
+@use './base/_typography' as typography;
+@use './base/_base.scss' as *; 
 
 // ---------- Components ----------
+@use './components/_buttons' as *;
 @use '../../components/sidebar/_sidebar' as *; 
 @use '../../components/footer/_footer' as *;   
 
@@ -45,4 +46,3 @@
 @use './layout/_genre' as *;
 @use './layout/_search' as *;
 @use './layout/_hero' as *;
-@use './layout/_landing' as *;

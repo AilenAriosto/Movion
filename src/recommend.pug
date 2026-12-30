@@ -7,13 +7,14 @@ block sidebar
 	+sidebar({ active: 'recommend', logout: { href: './login.html?status=signed-out' } })
 
 block main 
-	.recommend
-		img.backgroundPage(src='./assets/images/backgrounds/recommend.png' alt='' width='1600' height='700')
-	
-		h1.recommend__title Dont know what to watch?
+	main.main
+		.recommend
+			img.backgroundPage(src='../assets/images/backgrounds/recommend.webp' alt='' width='1600' height='700' fetchpriority='high')
+		
+			h1.recommend__title Dont know what to watch?
 
-		.recommend__content
-			+recoIntro()
+			.recommend__content
+				+recoIntro()
 
 
-	+row('Best fit for you', topMovies, false)
+		+row('Best fit for you', topMovies, false)

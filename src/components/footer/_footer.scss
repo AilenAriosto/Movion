@@ -1,6 +1,6 @@
 @use "sass:map";
-@use '../../assets/scss/tokens' as tokens;
-@use '../../assets/scss/typography' as typography;
+@use '../../assets/scss/abstracts/_tokens' as tokens;
+@use '../../assets/scss/base/_typography' as typography;
 
 // ---------- Footer ----------
 .footer {
@@ -16,7 +16,7 @@
   &__logo { 
     font-size: 32px; 
     letter-spacing: .02em;
-    font-family: typography.$font-logo;
+    @include typography.font-logo()
   }
   &__links a:hover { color: map.get(tokens.$colors, red); }
 }

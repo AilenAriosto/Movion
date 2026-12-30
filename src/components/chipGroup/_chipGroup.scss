@@ -1,5 +1,5 @@
 @use "sass:map";
-@use '../../assets/scss/_tokens.scss' as tokens;
+@use '../../assets/scss/abstracts/_tokens.scss' as tokens;
 
 .chipGroup {
   min-width: 0;

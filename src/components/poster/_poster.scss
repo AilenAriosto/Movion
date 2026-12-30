@@ -1,6 +1,6 @@
 @use "sass:map";
-@use '../../assets/scss/_tokens' as tokens;
-@use '../../assets/scss/_typography' as typography;
+@use '../../assets/scss/abstracts/_tokens' as tokens;
+@use '../../assets/scss/base/_typography' as typography;
 
 .poster { 
   &__img {
@@ -17,7 +17,7 @@
     text-align: center;
     text-transform: uppercase;
     text-wrap: balance;
-    font-family: typography.$font-title-landing;
+    @include typography.font-title-landing();
     font-size: clamp(1.25rem, 1rem + 1vw, 2rem);
     font-weight: 400;
     letter-spacing: .04em;

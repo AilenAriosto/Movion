@@ -7,12 +7,13 @@ block sidebar
 	+sidebar({ active: 'search', logout: { href: './login.html?status=signed-out' } })
 
 block main 
-	.searchPage 
-		img.backgroundPage(src='./assets/images/backgrounds/recommend.png' alt='' width='1600' height='700')
+	main.main
+		.searchPage 
+			img.backgroundPage(src='./assets/images/backgrounds/recommend.webp' alt='' width='1600' height='700' fetchpriority='high')
 
-		h1.visually-hidden Search
+			h1.visually-hidden Search
 
-		.searchPage__content
-			.searchPage__bar
-				+searchBar()
-				+genreGrid()
+			.searchPage__content
+				.searchPage__bar
+					+searchBar()
+					+genreGrid()

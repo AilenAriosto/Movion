@@ -2,7 +2,7 @@
 mixin poster(p = {})
   - const d = Object.assign({ title: 'The Dark Knight', src: 'https://picsum.photos/seed/the-dark-knight-poster/588/910' }, p)
   .poster
-    img.poster__img(src=d.src alt=d.alt || `${d.title} poster` width='294' height='455')
+    img.poster__img(src=d.src alt=d.alt || `${d.title} poster` width='294' height='455' fetchpriority='high')
     h1.poster__title= d.title
     if d.subtitle
       h2.poster__subtitle= d.subtitle

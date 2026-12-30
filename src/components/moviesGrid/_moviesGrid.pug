@@ -10,4 +10,4 @@ mixin row(title, items)
       each item in items
         - const slug = item.toLowerCase().replace(/[^a-z0-9]+/g, '-')
         li
-          +card(slug)
+          +card(slug, "Movie") 

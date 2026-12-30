@@ -1,7 +1,7 @@
 @use "sass:map";
 @use '../../../components/forms/_authForm';
-@use '../_tokens' as tokens;
-@use '../_typography' as typography;
+@use '../abstracts/_tokens' as tokens;
+@use '../base/_typography' as typography;
 
 .login {
   min-height: 100vh;
@@ -13,7 +13,7 @@
     text-align: center;
     text-transform: uppercase;
     text-wrap: balance;
-    font-family: typography.$font-title-landing;
+    @include typography.font-title-landing();
     font-size: clamp(1.5rem, 1rem + 2.2vw, 3rem);
     font-weight: 400;
     letter-spacing: .08em;

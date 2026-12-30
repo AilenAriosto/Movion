@@ -16,12 +16,13 @@ block main
 	- const resetHref = `${base}?genre=${state.genre}`
 	- const filters = { genre: state.genre, sort: state.sort, year: state.year, rating: state.rating, length: state.length }
 
-	.genrePage
-		.genrePage__content
-			h1.recommend__title Your history
+	main.main
+		.genrePage
+			.genrePage__content
+				h1.recommend__title Your history
 
-			if noResults
-				+emptyState({ title: 'No Action titles match these filters', actionHref: resetHref })
-			else
-				+movieGrid({ title: 'Action titles' })
-				+pagination({ page: page, pages: pages, base: base, params: Object.assign({ q: state.q }, filters) })
+				if noResults
+					+emptyState({ title: 'No Action titles match these filters', actionHref: resetHref })
+				else
+					+movieGrid({ title: 'Action titles' })
+					+pagination({ page: page, pages: pages, base: base, params: Object.assign({ q: state.q }, filters) })

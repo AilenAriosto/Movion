@@ -7,9 +7,10 @@ block sidebar
 	+sidebar({ active: 'profile', logout: { href: './login.html?status=signed-out' } })
 
 block main
-	.profilePage
-		img.backgroundPage(src='https://picsum.photos/seed/city-night-backdrop/1200/600' alt='' width='1200' height='600')
+	main.main
+		.profilePage
+			img.backgroundPage(src='https://picsum.photos/seed/city-night-backdrop/1200/600' alt='' width='1200' height='600')
 
-	+row('Top movies', topMovies, false)
-	+row('Movies and tv shows', moviesTv, true)
-	+row('Your watchlist', moviesTv, true)
+		+row('Top movies', topMovies, false)
+		+row('Movies and tv shows', moviesTv, true)
+		+row('Your watchlist', moviesTv, true)
