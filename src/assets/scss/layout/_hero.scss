@@ -37,7 +37,12 @@
     font-size: 40px;
     line-height: 1;
     margin-bottom: 4px;
-    width: 8svh;
+    width: auto;
+    height: 78px;
+    max-width: none;
+    aspect-ratio: 2 / 3;
+    flex-shrink: 0;
+    align-self: flex-start;
   }
 
   &__title {
@@ -75,7 +80,6 @@
       background: linear-gradient(0deg, map.get(tokens.$colors, bg) 8%, rgba(map.get(tokens.$colors, bg), .1) 70%);
     }
     &__content { padding: 24px 16px 32px; max-width: none; }
-    &__brand { width: 5svh; }
     &__title { font-size: 56px; }
     &__text { max-width: 280px; }
     &__actions { gap: 20px; }

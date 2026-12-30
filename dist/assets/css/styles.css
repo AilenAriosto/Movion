@@ -2355,7 +2355,12 @@ p {
   font-size: 40px;
   line-height: 1;
   margin-bottom: 4px;
-  width: 8svh;
+  width: auto;
+  height: 78px;
+  max-width: none;
+  aspect-ratio: 2/3;
+  flex-shrink: 0;
+  align-self: flex-start;
 }
 .hero__title {
   display: flex;
@@ -2391,9 +2396,6 @@ p {
   .hero__content {
     padding: 24px 16px 32px;
     max-width: none;
-  }
-  .hero__brand {
-    width: 5svh;
   }
   .hero__title {
     font-size: 56px;
