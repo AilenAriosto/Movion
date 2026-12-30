@@ -1,3 +1,10 @@
-mixin card(slug, item)
-    a.card(href='movie_detail.html')
-        img.card__img(src=`https://picsum.photos/seed/${slug}/300/450` alt=item width='300' height='450' loading='lazy' draggable='false')
+mixin card(slug, item, eager = false)
+  a.card(href='movie_detail.html')
+    img.card__img(
+      src=`https://picsum.photos/seed/${slug}/300/450`
+      alt=item
+      width='300'
+      height='450'
+      loading=eager ? 'eager' : 'lazy'
+      draggable='false'
+    )
