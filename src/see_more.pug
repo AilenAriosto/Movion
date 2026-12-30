@@ -19,5 +19,5 @@ block main
 				if noResults
 					+emptyState({ title: 'No Action titles match these filters', actionHref: resetHref })
 				else
-					+movieGrid({ title: 'Action titles' })
+					+movieGrid({ title: 'Action titles' }) 
 					+pagination({ page: page, pages: pages })

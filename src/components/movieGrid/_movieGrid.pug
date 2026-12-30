@@ -7,6 +7,7 @@ mixin movieGrid(g = {})
   section.movieGrid(aria-labelledby=`${d.id}-title`)
     h2.visually-hidden(id=`${d.id}-title`)= d.title
     ul.movieGrid__list
-      each item in d.items
+      each item, i in d.items
+        - const slug = item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')
         li
-          +card(item)
+          +card(slug, item.title, i < 4)
