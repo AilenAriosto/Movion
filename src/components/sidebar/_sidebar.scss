@@ -1,12 +1,13 @@
 @use "sass:map";
-@use '../../assets/scss/_tokens.scss' as tokens;
+@use '../../assets/scss/abstracts/_tokens.scss' as tokens;
+@use '../../assets/scss/base/_typography' as typography;
 
 // ---------- Sidebar (desktop) / menú (mobile) ----------
-.nav-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.nav-toggle { position: absolute; opacity: 0; pointer-events: none; display: none; }
 
 .sidebar {
   position: fixed;
-  inset: 0 auto 0 0;               // top: 0 + bottom: 0 → mide siempre el alto visible
+  inset: 0 auto 0 0;
   width: tokens.$sidebar-w;
   z-index: 30;
   box-sizing: border-box;
@@ -32,6 +33,7 @@
     font-size: clamp(1.25rem, 4.5vh, 2rem);
     line-height: 1.15;
     letter-spacing: .1em;
+    @include typography.font-logo()
   }
 
   &__menu {
@@ -110,20 +112,34 @@
     padding-top: 80px;
     background: rgba(map.get(tokens.$colors, bg), .96);
     transform: translateX(-100%);
-    transition: transform .3s ease;
+    visibility: hidden;
+    transition: transform .3s ease, visibility .3s;
     &__logo { display: none; }
 
-    // En mobile no hay logo: los íconos van juntos arriba y cerrar sesión queda abajo
     &__menu { flex: 0 0 auto; justify-content: flex-start; gap: 1.75rem; }
     &__footer { margin-top: auto; }
   }
 
   .nav-toggle:checked {
-    ~ .sidebar { transform: none; }
+    ~ .sidebar { transform: none; visibility: visible; }
     ~ .burger {
       span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
       span:nth-child(2) { opacity: 0; }
       span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    }
+  }
+
+  .nav-toggle {
+    display: block;
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    opacity: 0;
+    pointer-events: none;
+
+    &:focus-visible ~ .burger {
+      outline: 2px solid map.get(tokens.$colors, mi-accent);
+      outline-offset: 4px;
     }
   }
 }

@@ -10,7 +10,7 @@ mixin genreHero(h = {})
       |  #{d.backLabel}
     .genreHero__banner
       each src in images
-        img.genreHero__img(src=src alt='' width='800' height='450' draggable='false')
+        img.genreHero__img(src=src alt='' width='800' height='450' draggable='false' fetchpriority="high")
       .genreHero__text
         h1.genreHero__title= d.name
         if d.count

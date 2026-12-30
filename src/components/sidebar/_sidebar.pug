@@ -21,13 +21,13 @@ mixin sidebar(opts = {})
   - const logout = o.logout || { href: './login.html?status=signed-out' }
   - const items = [ { id: 'search', label: 'Search', href: './search.html' }, { id: 'home', label: 'Home', href: './home.html' }, { id: 'history', label: 'History', href: './history.html' }, { id: 'recommend', label: 'Recommendations', href: './recommend.html' }, { id: 'profile', label: 'Profile', href: './profile_page.html' } ]
 
-  input#nav-toggle.nav-toggle(type='checkbox' aria-hidden='true')
-  label.burger(for='nav-toggle' aria-label='Open menu')
+  input#nav-toggle.nav-toggle(type='checkbox' aria-label='Open menu' aria-controls='sidebar')
+  label.burger(for='nav-toggle')
     span 
     span
     span
 
-  nav.sidebar(aria-label='Main')
+  nav.sidebar#sidebar(aria-label='Main')
     a.sidebar__logo(href='./home.html' aria-label='Movion home')
       each letter in 'MOVION'.split('')
         span(aria-hidden='true')= letter 

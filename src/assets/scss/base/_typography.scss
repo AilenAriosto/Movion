@@ -1,0 +1,51 @@
+// Fuentes
+@font-face {
+  font-family: 'Azonix';
+  src: url('../fonts/Azonix.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('../fonts/Poppins-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Urbanist';
+  src: url('../fonts/Urbanist-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Orbitron';
+  src: url('../fonts/Orbitron-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+// Mixins
+@mixin font($family, $weight: 400) {
+  font-family: $family, sans-serif;
+  font-weight: $weight;
+  font-style: normal;
+}
+
+@mixin font-title {
+  @include font('Urbanist', 300);
+}
+
+@mixin font-body {
+  @include font('Poppins');
+}
+
+@mixin font-logo {
+  @include font('Orbitron', 500);
+}
+
+@mixin font-title-landing {
+  @include font('Azonix');
+}

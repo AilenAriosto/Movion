@@ -6,22 +6,18 @@
     <title>Movion — A New Way to Explore Cinema</title>
     <meta name="description" content="Search movies, actors and genres, or browse Movion by category.">
     <link rel="icon" type="image/png" href="./assets/images/logos/faviconIcon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&amp;display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/styles.css">
+    <link rel="preload" href="assets/fonts/Azonix.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/Poppins-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./assets/css/landing.css">
   </head>
   <body class="landing">
-    <header class="header"><a class="header__logo" href="#"><img alt="Movion" src="./assets/images/logos/logo.svg"></a>
+    <header class="header"><a class="header__logo" href="./home.html"><img alt="Movion" src="./assets/images/logos/logo.svg" fetchpriority="high" width="140" height="28"></a>
       <nav class="header__nav header__nav--desktop" aria-label="Principal"><a class="header__btn header__btn--signup" href="signup.html">Sign up</a><a class="header__btn header__btn--login" href="login.html">Log in</a></nav>
-      <button class="hamburger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><img alt="" src="./assets/images/icons/burguer.svg"></button>
-      <button class="close" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Close Menu"><img alt="" src="./assets/images/icons/close.svg"></button>
+      <button class="hamburger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><img alt="" src="./assets/images/icons/burguer.svg" width="54" height="21"></button>
+      <button class="close" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Close Menu"><img alt="" src="./assets/images/icons/close.svg" width="54" height="21"></button>
       <nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil"><a class="header__btn header__btn--signup" href="signup.html">Sign up</a><a class="header__btn header__btn--login" href="login.html">Log in    </a></nav>
     </header>
-    <main>
+    <main class="main main-full">
       <section class="heroLanding" aria-label="Hero - Gravity">
         <h1 class="heroLanding__headline">A new way to<br>explore cinema.</h1>
         <div class="heroLanding__info">
@@ -40,20 +36,20 @@
         </div>
       </section>
       <section class="preview" aria-label="preview" aria-hidden="true">
-        <h2 class="preview__text">Your movie journey, simplified.</h2><img class="preview__image" alt="" src="./assets/images/backgrounds/banner.png">
+        <h2 class="preview__text">Your movie journey, simplified.</h2><img class="preview__image" alt="" src="./assets/images/backgrounds/capture_home-2400.webp" srcset="./assets/images/backgrounds/capture_home-760.webp 760w,./assets/images/backgrounds/capture_home-1200.webp 1200w,./assets/images/backgrounds/capture_home-2400.webp 2400w" sizes="(max-width: 760px) 100vw, 760px" width="760" height="434" loading="lazy">
       </section>
       <section class="posters" aria-label="Featured movies">
         <div class="fan-container"> 
           <div class="pivot">
-            <div class="posters__poster"><img alt="Movie 1" src="./assets/images/movies/movie1.jpg"></div>
-            <div class="posters__poster"><img alt="Movie 2" src="./assets/images/movies/movie2.jpg"></div>
-            <div class="posters__poster"><img alt="Movie 3" src="./assets/images/movies/movie3.jpg"></div>
-            <div class="posters__poster"><img alt="Movie 4" src="./assets/images/movies/movie4.jpg"></div>
-            <div class="posters__poster"><img alt="Movie 5" src="./assets/images/movies/movie5.jpg"></div>
-            <div class="posters__poster"><img alt="Movie 6" src="./assets/images/movies/movie6.jpg"></div>
-            <div class="posters__poster"><img alt="Movie 7" src="./assets/images/movies/movie7.jpg"></div>
-            <div class="posters__poster"><img alt="Movie 8" src="./assets/images/movies/movie8.jpg"></div>
-            <div class="posters__poster"><img alt="Movie 9" src="./assets/images/movies/movie9.jpg"></div>
+            <div class="posters__poster"><img alt="Movie 1" src="./assets/images/movies/movie1.webp" loading="lazy"></div>
+            <div class="posters__poster"><img alt="Movie 2" src="./assets/images/movies/movie2.webp" loading="lazy"></div>
+            <div class="posters__poster"><img alt="Movie 3" src="./assets/images/movies/movie3.webp" loading="lazy"></div>
+            <div class="posters__poster"><img alt="Movie 4" src="./assets/images/movies/movie4.webp" loading="lazy"></div>
+            <div class="posters__poster"><img alt="Movie 5" src="./assets/images/movies/movie5.webp" loading="lazy"></div>
+            <div class="posters__poster"><img alt="Movie 6" src="./assets/images/movies/movie6.webp" loading="lazy"></div>
+            <div class="posters__poster"><img alt="Movie 7" src="./assets/images/movies/movie7.webp" loading="lazy"></div>
+            <div class="posters__poster"><img alt="Movie 8" src="./assets/images/movies/movie8.webp" loading="lazy"></div>
+            <div class="posters__poster"><img alt="Movie 9" src="./assets/images/movies/movie9.webp" loading="lazy"></div>
           </div>
         </div>
         <h2 class="tagline">Step into a world of<br>endless stories.</h2>

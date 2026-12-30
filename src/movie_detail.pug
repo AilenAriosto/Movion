@@ -7,92 +7,93 @@ block sidebar
 	+sidebar({ active: 'home', logout: { href: './login.html?status=signed-out' } })
 
 block main
-	.movie-detail
-		img.backgroundPage(src='./assets/images/movies/thedarkknight_background.jpg' alt='' width='1600' height='700')
-		.movie-detail__hero
-			+poster({
-				title: 'The Dark Knight' ,
-				src: './assets/images/movies/thedarkknight_poster.jpg',
-				alt: 'The Dark Knight poster'
-			})
-
-			.movie-detail__info
-				+infoPanel({ 
-					title: 'Welcome to a world without rules.', 
-					genres: ['Drama', 'Action'], 
-					year: '2008',
-					text: 'Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos unleashed by a rising criminal mastermind known to the terrified citizens of Gotham as the Joker.' 
+	main.main
+		.movie-detail
+			img.backgroundPage(src='./assets/images/movies/thedarkknight_background.webp' alt='' width='1600' height='700')
+			.movie-detail__hero
+				+poster({
+					title: 'The Dark Knight' ,
+					src: './assets/images/movies/thedarkknight_poster.webp',
+					alt: 'The Dark Knight poster'
 				})
 
-				+castCarousel({
-					label: 'Cast',
-					members: [
-						{
-							name: 'Christian Bale',
-							role: 'Batman',
-							photo: 'https://picsum.photos/seed/christian-bale/200/200',
-							href: './actor.html'
-						},
-						{
-							name: 'Heath Ledger',
-							role: 'Joker',
-							photo: 'https://picsum.photos/seed/heath-ledger/200/200',
-							href: './actor.html'
-						},
-						{
-							name: 'Gary Oldman',
-							role: 'James Gordon',
-							photo: 'https://picsum.photos/seed/gary-oldman/200/200',
-							href: './actor.html'
-						},
-						{
-							name: 'Aaron Eckhart',
-							role: 'Harvey Dent',
-							photo: 'https://picsum.photos/seed/aaron-eckhart/200/200',
-							href: './actor.html'
-						},
-						{
-							name: 'Michael Caine',
-							role: 'Alfred',
-							photo: 'https://picsum.photos/seed/michael-caine/200/200',
-							href: './actor.html'
-						}
-					]
-				})
+				.movie-detail__info
+					+infoPanel({ 
+						title: 'Welcome to a world without rules.', 
+						genres: ['Drama', 'Action'], 
+						year: '2008',
+						text: 'Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos unleashed by a rising criminal mastermind known to the terrified citizens of Gotham as the Joker.' 
+					})
 
-
-				.movie-info__facts
-					+movieCredits([
-						{
-							label: 'Director',
-							value: 'Christoper Nolan',
-							href: '#'
-						},
-						{
-							label: 'Prequel',
-							value: 'Batman begins',
-							href: '#'
-						}
-					])
-
-					+movieRatings({ 					
-						ratings: [
-							{ logo: './assets/images/logos/imdb.svg', name: 'IMDb', score: '9.1/10' },
-							{ logo: './assets/images/logos/rotten_tomatoes.svg', name: 'Rotten Tomatoes', score: '94%' },
-						] 
+					+castCarousel({
+						label: 'Cast',
+						members: [
+							{
+								name: 'Christian Bale',
+								role: 'Batman',
+								photo: 'https://picsum.photos/seed/christian-bale/200/200',
+								href: './actor.html'
+							},
+							{
+								name: 'Heath Ledger',
+								role: 'Joker',
+								photo: 'https://picsum.photos/seed/heath-ledger/200/200',
+								href: './actor.html'
+							},
+							{
+								name: 'Gary Oldman',
+								role: 'James Gordon',
+								photo: 'https://picsum.photos/seed/gary-oldman/200/200',
+								href: './actor.html'
+							},
+							{
+								name: 'Aaron Eckhart',
+								role: 'Harvey Dent',
+								photo: 'https://picsum.photos/seed/aaron-eckhart/200/200',
+								href: './actor.html'
+							},
+							{
+								name: 'Michael Caine',
+								role: 'Alfred',
+								photo: 'https://picsum.photos/seed/michael-caine/200/200',
+								href: './actor.html'
+							}
+						]
 					})
 
 
-		+movieTrailer({ 
-			videoId: 'EXeTwQWrcwY', 
-			poster: './assets/images/movies/thedarkknight_background.jpg'
-		})
+					.movie-info__facts
+						+movieCredits([
+							{
+								label: 'Director',
+								value: 'Christoper Nolan',
+								href: '#'
+							},
+							{
+								label: 'Prequel',
+								value: 'Batman begins',
+								href: '#'
+							}
+						])
 
-		+watch({ 
-			providers: [
-				{ name: 'Netflix', href: '#', logo: './assets/images/logos/logo-netflix.png' },
-				{ name: 'Prime Video', href: '#', logo: './assets/images/logos/logo_prime.png' },
-				{ name: 'HD Today', href: '#', logo: './assets/images/logos/logo_hd_today.png' },
-				{ name: 'Tubi', href: '#', logo: './assets/images/logos/logo_tubi.png' },
-			] 
-		})
+						+movieRatings({ 					
+							ratings: [
+								{ logo: './assets/images/logos/imdb.svg', name: 'IMDb', score: '9.1/10' },
+								{ logo: './assets/images/logos/rotten_tomatoes.svg', name: 'Rotten Tomatoes', score: '94%' },
+							] 
+						})
+
+
+			+movieTrailer({ 
+				videoId: 'EXeTwQWrcwY', 
+				poster: './assets/images/movies/thedarkknight_background.webp'
+			})
+
+			+watch({ 
+				providers: [
+					{ name: 'Netflix', href: '#', logo: './assets/images/logos/logo-netflix.webp' },
+					{ name: 'Prime Video', href: '#', logo: './assets/images/logos/logo_prime.webp' },
+					{ name: 'HD Today', href: '#', logo: './assets/images/logos/logo_hd_today.webp' },
+					{ name: 'Tubi', href: '#', logo: './assets/images/logos/logo_tubi.webp' },
+				] 
+			})

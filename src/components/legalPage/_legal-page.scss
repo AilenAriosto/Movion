@@ -1,5 +1,5 @@
 @use "sass:map";
-@use '../../assets/scss/_tokens' as tokens;
+@use '../../assets/scss/abstracts/_tokens' as tokens;
 
 .legal {
   container: legal / inline-size;

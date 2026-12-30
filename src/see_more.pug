@@ -11,13 +11,13 @@ block main
 	- const page = 3
 	- const pages = 12
 	- const noResults = false
+	main.main
+		.genrePage
+			.genrePage__content
+				h1.recommend__title See more
 
-	.genrePage
-		.genrePage__content
-			h1.recommend__title See more
-
-			if noResults
-				+emptyState({ title: 'No Action titles match these filters', actionHref: resetHref })
-			else
-				+movieGrid({ title: 'Action titles' })
-				+pagination({ page: page, pages: pages })
+				if noResults
+					+emptyState({ title: 'No Action titles match these filters', actionHref: resetHref })
+				else
+					+movieGrid({ title: 'Action titles' })
+					+pagination({ page: page, pages: pages })
