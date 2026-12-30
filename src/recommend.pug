@@ -9,12 +9,12 @@ block sidebar
 block main 
 	main.main
 		.recommend
-			img.backgroundPage(src='../assets/images/backgrounds/recommend.webp' alt='' width='1600' height='700' fetchpriority='high')
+			img.backgroundPage(src='./assets/images/backgrounds/recommend.webp' alt='' width='1600' height='700' fetchpriority='high')
 		
 			h1.recommend__title Dont know what to watch?
 
 			.recommend__content
-				+recoIntro()
+				+recoIntro() 
 
 
 		+row('Best fit for you', topMovies, false)
