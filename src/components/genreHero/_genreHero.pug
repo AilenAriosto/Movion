@@ -9,8 +9,7 @@ mixin genreHero(h = {})
       span(aria-hidden='true') ←
       |  #{d.backLabel}
     .genreHero__banner
-      each src in images
-        img.genreHero__img(src=src alt='' width='800' height='450' draggable='false' fetchpriority="high")
+      img.genreHero__img(src='https://picsum.photos/seed/action-1/800/450' alt='' width='800' height='450' draggable='false' fetchpriority="high")
       .genreHero__text
         h1.genreHero__title= d.name
         if d.count

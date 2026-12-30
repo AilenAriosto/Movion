@@ -18,7 +18,7 @@ block main
 
 	main.main
 		.genrePage
-			img.backgroundPage(src='./assets/images/movies/image22.webp' alt='' width='1600' height='700')
+			img.backgroundPage(src='./assets/images/movies/image22.webp' alt='' width='1600' height='700' fetchpriority='low')
 			.genrePage__content
 				+genreHero({ name: 'Action', count: 1248, backHref: searchPage })
 
